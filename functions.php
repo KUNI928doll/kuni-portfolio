@@ -64,7 +64,26 @@ add_action('wp_head', function () {
     $summary = is_singular('works') ? get_post_meta(get_the_ID(), 'works_summary', true) : '';
     $excerpt = wp_strip_all_tags(get_the_excerpt());
     if ($summary) {
-      $desc = get_the_title() . '（' . $summary . '）の制作実績。' . $default_desc;
+      // 共通説明文はつながない。つなぐと 120 字で切られて文が途中で終わるため、
+      // 実績そのものの情報だけで完結させる
+      $desc = get_the_title() . '（' . $summary . '）の制作実績。';
+      $role = array_filter(array_map('trim', explode('／', (string) get_post_meta(get_the_ID(), 'works_role', true))));
+      $tech = array_filter(array_map('trim', preg_split('/[,、，]/u', (string) get_post_meta(get_the_ID(), 'works_tech', true))));
+      $extra = [];
+      if ($role) {
+        $extra[] = implode('・', $role) . 'を担当しました。';
+      }
+      if ($tech) {
+        $extra[] = '使用言語は ' . implode(' / ', $tech) . ' です。';
+      }
+      // 120 字に収まるぶんだけ前から足す（文の途中で切れた description にしない）。
+      // 入らなくなったら打ち切る。作業内容を飛ばして使用言語だけ残ると不自然なため
+      foreach ($extra as $sentence) {
+        if (mb_strlen($desc . $sentence) > 120) {
+          break;
+        }
+        $desc .= $sentence;
+      }
     } elseif ($excerpt) {
       $desc = $excerpt;
     }
@@ -240,15 +259,34 @@ add_action('wp_head', function () {
   $site_name = '＜.Tsumugu＞';
   $person = [
     '@type' => 'Person',
-    'name' => $site_name,
-    'alternateName' => 'Tsumugu（ツムグ）',
+    'name' => '國崎 彩佳',
+    'alternateName' => ['＜.Tsumugu＞', 'Tsumugu（ツムグ）'],
     'jobTitle' => 'Web コーダー',
     'url' => home_url('/'),
+    'address' => [
+      '@type' => 'PostalAddress',
+      'addressCountry' => 'JP',
+      'addressRegion' => '神奈川県',
+      'addressLocality' => '横浜市',
+    ],
     'sameAs' => [
       'https://x.com/KUNI_webdesign',
       'https://www.instagram.com/pon8doll/',
     ],
   ];
+
+  // パンくず（画面の c-breadcrumb と同じ並び・同じリンク先にする。食い違うと検索側に無視される）
+  $breadcrumb = null;
+  if (is_singular('works') || is_post_type_archive('works')) {
+    $crumbs = [
+      ['@type' => 'ListItem', 'position' => 1, 'name' => 'ホーム', 'item' => home_url('/')],
+      ['@type' => 'ListItem', 'position' => 2, 'name' => '制作実績', 'item' => get_post_type_archive_link('works')],
+    ];
+    if (is_singular('works')) {
+      $crumbs[] = ['@type' => 'ListItem', 'position' => 3, 'name' => get_the_title(), 'item' => get_permalink()];
+    }
+    $breadcrumb = ['@type' => 'BreadcrumbList', 'itemListElement' => $crumbs];
+  }
 
   $data = null;
   if (is_front_page()) {
@@ -267,7 +305,6 @@ add_action('wp_head', function () {
     ];
   } elseif (is_singular('works')) {
     $work = [
-      '@context' => 'https://schema.org',
       '@type' => 'CreativeWork',
       'name' => get_the_title(),
       'url' => get_permalink(),
@@ -285,7 +322,16 @@ add_action('wp_head', function () {
     if ($tech) {
       $work['keywords'] = implode(', ', $tech);
     }
-    $data = $work;
+    $data = [
+      '@context' => 'https://schema.org',
+      '@graph' => [$work, $breadcrumb],
+    ];
+  } elseif (is_post_type_archive('works')) {
+    // 実績一覧はこれまで構造化データが無かったので、パンくずだけ出す
+    $data = [
+      '@context' => 'https://schema.org',
+      '@graph' => [$breadcrumb],
+    ];
   }
 
   if ($data) {

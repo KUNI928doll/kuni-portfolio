@@ -26,6 +26,14 @@
     </div>
     <dl class="p-topAbout__info js-reveal">
       <div class="p-topAbout__infoItem">
+        <dt class="p-topAbout__infoTerm">名前</dt>
+        <dd class="p-topAbout__infoDesc">國崎 彩佳<span class="p-topAbout__infoNote">くにざき あやか／屋号：＜.Tsumugu＞</span></dd>
+      </div>
+      <div class="p-topAbout__infoItem">
+        <dt class="p-topAbout__infoTerm">拠点</dt>
+        <dd class="p-topAbout__infoDesc">神奈川県横浜市<span class="p-topAbout__infoNote">※オンラインで全国対応しています</span></dd>
+      </div>
+      <div class="p-topAbout__infoItem">
         <dt class="p-topAbout__infoTerm">稼働時間</dt>
         <dd class="p-topAbout__infoDesc">平日 9:00〜17:00<span class="p-topAbout__infoNote">※時間外も対応できる場合があります</span></dd>
       </div>
