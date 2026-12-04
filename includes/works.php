@@ -62,8 +62,8 @@ $revealDelay = 0;
     <div class="p-topWorks__ongoing js-reveal">
       <p class="p-topWorks__ongoingLabel">ただいま制作中</p>
       <div class="p-topWorks__ongoingBody">
-        <p class="p-topWorks__ongoingTitle">不動産会社様 HP</p>
-        <p class="p-topWorks__ongoingText">WordPressオリジナルテーマ／物件情報をカスタム投稿で管理／チームでのコーディング<span class="p-topWorks__ongoingNote">※公開後に詳しく掲載します</span></p>
+        <p class="p-topWorks__ongoingTitle">カフェのHP ほか1件</p>
+        <p class="p-topWorks__ongoingText">公開後に詳しく掲載します</p>
       </div>
     </div>
     <a class="c-btn p-topWorks__more js-reveal" href="<?php echo esc_url(get_post_type_archive_link('works')); ?>">もっと見る</a>
