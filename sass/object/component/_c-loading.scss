@@ -112,6 +112,9 @@ $c-word-path: 'M118,206 C130,180 150,165 165,180 C175,192 168,210 185,205 C210,1
   offset-distance: 0%;
   offset-rotate: 0deg;
   offset-anchor: 18% 97%; // 鉛筆の芯先を線に乗せる
+  // SVG の中の要素は、% の基準が既定で「ロゴ全体（viewBox）」になり、鉛筆がロゴの上へ大きくずれていた。
+  // 基準を鉛筆の画像そのもの（fill-box）にして、芯先が文字の線に乗るようにする
+  transform-box: fill-box;
   opacity: 0;
   will-change: offset-distance, opacity;
   animation: c-loading-pen-in 0.2s ease 0.95s forwards,

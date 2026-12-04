@@ -60,6 +60,10 @@
     gap: rem(48);
   }
 }
+// 見出し（付箋）は文が長くなっても縮めない（「サービス内容」が 2 行に割れるため）
+.p-topService__title {
+  flex-shrink: 0;
+}
 
 .p-topService__lead {
   font-size: rem(16);

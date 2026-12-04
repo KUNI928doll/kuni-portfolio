@@ -134,6 +134,63 @@
   line-height: 1.6;
   color: $color-gray;
 }
+// 制作会社様・企業様にとって良かったことのひとこと（管理画面「カードに出すひとこと」）
+.p-topWorks__point {
+  margin-top: rem(12);
+  padding-top: rem(12);
+  font-size: rem(14);
+  line-height: 1.7;
+  text-align: left;
+  border-top: 1px dashed $color-shadow;
+}
+// ただいま制作中（公開前のため画像・URL なし）
+.p-topWorks__ongoing {
+  margin-top: rem(48);
+  display: flex;
+  flex-direction: column;
+  gap: rem(12);
+  padding: rem(20) rem(20);
+  background: $color-white;
+  border: 1px dashed $color-gray;
+  border-radius: rem(10);
+
+  @include mq(md) {
+    margin-top: rem(64);
+    flex-direction: row;
+    align-items: center;
+    gap: rem(32);
+    padding: rem(24) rem(40);
+  }
+}
+.p-topWorks__ongoingLabel {
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding: rem(6) rem(14);
+  font-family: $ff-serif;
+  font-size: rem(14);
+  line-height: 1;
+  background: $color-red;
+  border-radius: 100vh;
+
+  @include mq(md) {
+    align-self: center;
+  }
+}
+.p-topWorks__ongoingTitle {
+  font-family: $ff-serif;
+  font-size: rem(17);
+  line-height: 1.6;
+}
+.p-topWorks__ongoingText {
+  margin-top: rem(4);
+  font-size: rem(13);
+  line-height: 1.7;
+  color: $color-gray;
+}
+.p-topWorks__ongoingNote {
+  display: block;
+  font-size: rem(12);
+}
 // NEW バッジ（見た目は c-tag--new。ここでは位置だけ指定する）
 .p-topWorks__new {
   position: absolute; // ABS_ANCHOR: .p-topWorks__img を基準に左上へ重ねる
@@ -148,6 +205,22 @@
   width: rem(247);
   font-family: $ff-serif;
   letter-spacing: 0;
+}
+// 一覧ページ「これまでの制作実績」への文字リンク
+.p-topWorks__history {
+  margin-top: rem(20);
+  font-size: rem(14);
+  text-align: center;
+
+  a {
+    color: $color-text;
+    text-decoration: underline;
+    text-underline-offset: rem(4);
+
+    @include hover {
+      text-decoration: none;
+    }
+  }
 }
 
 // デモ動画（hover / スマホは画面内に入ったら再生。JS が再生中に .is-playing を付与）

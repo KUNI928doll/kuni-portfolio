@@ -1,0 +1,198 @@
+@use 'global' as *;
+
+// 実績一覧ページ「これまでの制作実績」（テキストのカード・種類で絞り込み）
+.p-worksHistory {
+  margin-top: rem(80);
+  scroll-margin-top: rem(80); // 固定ヘッダーの下に見出しが隠れないように
+
+  @include mq(md) {
+    margin-top: rem(120);
+  }
+}
+.p-worksHistory__heading {
+  font-family: $ff-serif;
+  font-size: rem(22);
+  font-weight: $fw-medium;
+  letter-spacing: 0.08em;
+  text-align: center;
+
+  @include mq(md) {
+    font-size: rem(28);
+  }
+}
+.p-worksHistory__meta {
+  margin-top: rem(12);
+  font-size: rem(15);
+  font-weight: $fw-medium;
+  text-align: center;
+}
+.p-worksHistory__updated {
+  margin-left: rem(8);
+  font-size: rem(12);
+  font-weight: normal;
+  color: $color-gray;
+}
+.p-worksHistory__lead {
+  margin-top: rem(8);
+  font-size: rem(13);
+  color: $color-gray;
+  text-align: center;
+}
+
+// 絞り込みのボタン
+.p-worksHistory__filter {
+  margin-top: rem(32);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: rem(8);
+
+  @include mq(md) {
+    gap: rem(12);
+  }
+}
+.p-worksHistory__filterBtn {
+  padding: rem(8) rem(18);
+  font-size: rem(13);
+  font-weight: $fw-medium;
+  color: $color-text;
+  background: $color-white;
+  border: 1px solid $color-text;
+  border-radius: 100vh;
+  cursor: pointer;
+  transition: color 0.3s ease, background 0.3s ease;
+
+  @include mq(md) {
+    padding: rem(10) rem(24);
+    font-size: rem(14);
+  }
+  @include hover {
+    background: $color-green;
+  }
+  &[aria-pressed='true'] {
+    color: $color-white;
+    background: $color-text;
+  }
+  &:focus-visible {
+    outline: 2px solid $color-green-dark;
+    outline-offset: rem(2);
+  }
+}
+
+// カード
+.p-worksHistory__list {
+  margin-top: rem(32);
+  display: grid;
+  gap: rem(16);
+
+  @include mq(md) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(24);
+  }
+  @include mq(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.p-worksHistory__item {
+  padding: rem(20) rem(20) rem(24);
+  display: flex;
+  flex-direction: column;
+  background: $color-white;
+  border: 1px solid $color-line;
+  border-radius: rem(10);
+
+  @include mq(md) {
+    padding: rem(24) rem(24) rem(28);
+  }
+  &[hidden] {
+    display: none;
+  }
+}
+.p-worksHistory__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(6);
+}
+.p-worksHistory__kind--wordpress {
+  background: $color-green;
+}
+.p-worksHistory__kind--lp {
+  background: $color-red;
+}
+.p-worksHistory__kind--static {
+  background: $color-cream;
+  border-color: $color-line;
+}
+.p-worksHistory__kind--renovation {
+  color: $color-white;
+  background: $color-green-dark;
+}
+.p-worksHistory__kind--maintenance {
+  color: $color-gray;
+  border-color: $color-gray;
+}
+.p-worksHistory__ongoing {
+  color: $color-green-dark;
+  border-color: $color-green-dark;
+}
+.p-worksHistory__title {
+  margin-top: rem(12);
+  font-size: rem(16);
+  font-weight: $fw-medium;
+  line-height: 1.6;
+
+  @include mq(md) {
+    font-size: rem(17);
+  }
+}
+.p-worksHistory__specs {
+  margin-top: rem(12);
+  font-size: rem(13);
+  line-height: 1.6;
+}
+.p-worksHistory__spec {
+  padding-block: rem(8);
+  display: flex;
+  gap: rem(12);
+  border-top: 1px dashed $color-line;
+
+  &:last-child {
+    border-bottom: 1px dashed $color-line;
+  }
+  dt {
+    flex-shrink: 0;
+    width: rem(84); // 長い値が折り返しても、値の左端がそろうように幅を固定
+    color: $color-gray;
+  }
+  dd {
+    font-weight: $fw-medium;
+  }
+}
+.p-worksHistory__text,
+.p-worksHistory__points {
+  margin-top: rem(14);
+  font-size: rem(13);
+  line-height: 1.8;
+}
+.p-worksHistory__points li {
+  padding-left: 1em;
+  text-indent: -1em;
+
+  &::before {
+    content: '・';
+  }
+}
+.p-worksHistory__detail {
+  margin-top: auto;
+  padding-top: rem(16);
+  align-self: flex-end;
+  font-size: rem(13);
+  font-weight: $fw-medium;
+  color: $color-green-dark;
+  text-decoration: underline;
+  text-underline-offset: rem(4);
+
+  @include hover {
+    text-decoration: none;
+  }
+}

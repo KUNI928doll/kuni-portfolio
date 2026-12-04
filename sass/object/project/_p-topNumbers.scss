@@ -1,0 +1,114 @@
+@use 'global' as *;
+
+// 数字の帯とお約束（FV と制作実績のあいだ。背景は FV と同じ白）
+.p-topNumbers {
+  padding-block: rem(40) rem(96);
+  background: $color-white;
+
+  @include mq(md) {
+    padding-block: rem(56) rem(96);
+  }
+}
+.p-topNumbers__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-block: 1px solid $color-gray;
+
+  @include mq(md) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.p-topNumbers__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; // 注記がある項目でも数字の高さをそろえる
+  gap: rem(6);
+  padding: rem(20) rem(8);
+  text-align: center;
+
+  // 区切り線（SP は 2 列、PC は 4 列）
+  &:nth-child(even) {
+    border-left: 1px solid $color-shadow;
+  }
+  &:nth-child(n + 3) {
+    border-top: 1px solid $color-shadow;
+  }
+
+  @include mq(md) {
+    padding: rem(28) rem(12);
+
+    &:not(:first-child) {
+      border-left: 1px solid $color-shadow;
+    }
+    &:nth-child(n + 3) {
+      border-top: none;
+    }
+  }
+}
+.p-topNumbers__label {
+  font-size: rem(13);
+  line-height: 1.5;
+  color: $color-gray;
+
+  @include mq(md) {
+    font-size: rem(14);
+  }
+}
+.p-topNumbers__value {
+  display: flex;
+  align-items: baseline;
+  gap: rem(4);
+  line-height: 1;
+}
+.p-topNumbers__num {
+  font-family: $ff-en;
+  font-size: rem(40);
+  font-weight: $fw-medium;
+
+  @include mq(md) {
+    font-size: rem(52);
+  }
+}
+.p-topNumbers__unit {
+  font-family: $ff-serif;
+  font-size: rem(14);
+
+  @include mq(md) {
+    font-size: rem(16);
+  }
+}
+.p-topNumbers__note {
+  font-size: rem(11);
+  line-height: 1.4;
+  color: $color-gray;
+}
+.p-topNumbers__promises {
+  margin-top: rem(40);
+  display: grid;
+  gap: rem(16);
+
+  @include mq(md) {
+    margin-top: rem(56);
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(32);
+  }
+}
+.p-topNumbers__promise {
+  padding: rem(24) rem(24) rem(22);
+  background: $color-nearwhite;
+  border: 1px solid $color-shadow;
+  border-top: rem(4) solid $color-green;
+  border-radius: rem(10);
+  box-shadow: rem(4) rem(6) rem(16) rgba($color-text, 0.06);
+}
+.p-topNumbers__promiseTitle {
+  font-family: $ff-serif;
+  font-size: rem(18);
+  line-height: 1.5;
+}
+.p-topNumbers__promiseText {
+  margin-top: rem(10);
+  font-size: rem(14);
+  line-height: 1.8;
+}

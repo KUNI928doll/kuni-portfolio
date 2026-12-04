@@ -135,3 +135,38 @@
     }
   }
 }
+
+// 稼働時間・連絡ツール（自己紹介の下）
+.p-topAbout__info {
+  margin-top: rem(48);
+  display: grid;
+  gap: rem(12);
+
+  @include mq(md) {
+    margin-top: rem(64);
+    grid-template-columns: rem(300) 1fr;
+    gap: rem(24);
+  }
+}
+.p-topAbout__infoItem {
+  padding: rem(18) rem(24);
+  background: $color-white;
+  border: 1px solid $color-shadow;
+  border-radius: rem(10);
+}
+.p-topAbout__infoTerm {
+  font-family: $ff-serif;
+  font-size: rem(14);
+  line-height: 1.5;
+  color: $color-gray;
+}
+.p-topAbout__infoDesc {
+  margin-top: rem(6);
+  font-size: rem(15);
+  line-height: 1.7;
+}
+.p-topAbout__infoNote {
+  display: block;
+  font-size: rem(12);
+  color: $color-gray;
+}

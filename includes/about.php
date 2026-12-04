@@ -24,5 +24,15 @@
         <p class="p-topAbout__career">Webコーダーとして、HTML / CSS / WordPress を中心に<br><strong>Webサイトのコーディングや修正、保守対応</strong>を行っています。<br>塾・教育現場で<strong>10年以上、秘書・庶務</strong>として勤務した後、<br><strong>オンライン秘書として制作現場に関わり、<br>進行管理やコミュニケーション面でのサポート経験を積んできました</strong>。<br>Web制作においてもその経験を活かし、<br>制作前・制作中・納品前にはチェック表を用いた確認を行い、<br><strong>認識のズレや抜け漏れを防ぐ品質管理を徹底</strong>しています。<br>プライベートでは二児の母として日々を過ごしながら、カメラや手芸を趣味に、つくること・記録することを楽しんでいます。<br>仕事でもプライベートでも、<strong>「相手にとって心地よい形」を考えることを大切にし、<br>つくるだけで終わらせない伴走型のWebコーダー</strong>として向き合っています。</p>
       </div>
     </div>
+    <dl class="p-topAbout__info js-reveal">
+      <div class="p-topAbout__infoItem">
+        <dt class="p-topAbout__infoTerm">稼働時間</dt>
+        <dd class="p-topAbout__infoDesc">平日 9:00〜17:00<span class="p-topAbout__infoNote">※時間外も対応できる場合があります</span></dd>
+      </div>
+      <div class="p-topAbout__infoItem">
+        <dt class="p-topAbout__infoTerm">連絡ツール</dt>
+        <dd class="p-topAbout__infoDesc">Chatwork／Slack／Google Chat／Microsoft Teams／メール</dd>
+      </div>
+    </dl>
   </div>
 </section>

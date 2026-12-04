@@ -201,7 +201,7 @@ add_filter('wp_sitemaps_posts_pre_url_list', function ($url_list, $post_type, $p
   $list = $url_list;
   if (!is_array($list)) {
     $list = [];
-    $query = new WP_Query(['post_type' => 'works', 'posts_per_page' => -1, 'fields' => 'ids', 'no_found_rows' => true]);
+    $query = new WP_Query(['post_type' => 'works', 'posts_per_page' => -1, 'fields' => 'ids', 'no_found_rows' => true, 'meta_query' => tsumugu_works_card_meta_query()]);
     foreach ($query->posts as $id) {
       $list[] = ['loc' => get_permalink($id)];
     }
@@ -334,6 +334,7 @@ add_action('init', function () {
 function tsumugu_works_fields() {
   return [
     'works_summary' => ['label' => 'サイト概要（タイトル下に表示）', 'type' => 'text', 'placeholder' => '横浜を拠点とした観光・予約代行サービス'],
+    'works_point' => ['label' => 'カードに出すひとこと（トップの制作実績カードに表示）', 'type' => 'text', 'placeholder' => '制作会社様の既存テンプレート（FLOCSS）に合わせて実装'],
     'works_client' => ['label' => 'クライアント', 'type' => 'text', 'placeholder' => '〇〇株式会社様'],
     'works_role' => ['label' => '作業内容（「／」区切りで改行）', 'type' => 'text', 'placeholder' => 'コーディング／WordPress オリジナルテーマ開発'],
     'works_design' => ['label' => 'デザインカンプ', 'type' => 'text', 'placeholder' => 'Figma（PC / SP）'],
@@ -343,6 +344,51 @@ function tsumugu_works_fields() {
     'works_url' => ['label' => '制作サイト URL', 'type' => 'url', 'placeholder' => 'https://'],
     'works_url_note' => ['label' => 'URL を載せない場合の表記', 'type' => 'text', 'placeholder' => '非公開（センシティブ商材のため）'],
     'works_video' => ['label' => 'デモ動画 URL（メディアの mp4。入力するとアイキャッチ画像の代わりに表示）', 'type' => 'url', 'placeholder' => 'https://…/demo.mp4'],
+    // ここから下は、実績一覧ページの「これまでの制作実績」（テキストのカード）に出す項目
+    'works_kind' => ['label' => '【一覧】種類（選ぶと一覧に載る）', 'type' => 'select', 'options' => tsumugu_works_kinds()],
+    'works_form' => ['label' => '【一覧】サイト形態', 'type' => 'text', 'placeholder' => 'WordPress（オリジナルテーマ）'],
+    'works_pages' => ['label' => '【一覧】担当ページ数', 'type' => 'text', 'placeholder' => '12ページ＋フォーム'],
+    'works_span' => ['label' => '【一覧】期間（短く）', 'type' => 'text', 'placeholder' => '12日'],
+    'works_list_text' => ['label' => '【一覧】説明（改行すると箇条書きになる）', 'type' => 'textarea', 'placeholder' => "全12ページのサイトを…"],
+    'works_ongoing' => ['label' => '【一覧】制作中', 'type' => 'checkbox'],
+    'works_text_only' => ['label' => 'テキストだけで載せる（画像のカード・詳細ページを出さない）', 'type' => 'checkbox'],
+  ];
+}
+
+/**
+ * 実績一覧の「種類」（スラッグ => 表示名）。絞り込みのボタンもこの順で並ぶ
+ */
+function tsumugu_works_kinds() {
+  return [
+    'wordpress' => 'WordPress',
+    'lp' => 'LP',
+    'static' => '静的サイト',
+    'renovation' => 'サイト改修',
+    'maintenance' => '保守',
+  ];
+}
+
+/**
+ * 「これまでの制作実績」に載る件数（【一覧】種類を選んだ公開中の実績）
+ * トップの数字の帯・トップの文字リンク・一覧ページで同じ数を出すため、数え方はここだけに置く
+ */
+function tsumugu_works_history_count() {
+  return count(get_posts([
+    'post_type'      => 'works',
+    'posts_per_page' => -1,
+    'fields'         => 'ids',
+    'meta_query'     => [['key' => 'works_kind', 'value' => array_keys(tsumugu_works_kinds()), 'compare' => 'IN']],
+  ]));
+}
+
+/**
+ * 画像のカード・詳細ページに出す実績だけに絞る条件（「テキストだけで載せる」を外す）
+ */
+function tsumugu_works_card_meta_query() {
+  return [
+    'relation' => 'OR',
+    ['key' => 'works_text_only', 'compare' => 'NOT EXISTS'],
+    ['key' => 'works_text_only', 'value' => '1', 'compare' => '!='],
   ];
 }
 
@@ -376,8 +422,23 @@ add_action('add_meta_boxes', function () {
     wp_nonce_field('works_meta_save', 'works_meta_nonce');
     foreach (tsumugu_works_fields() as $key => $field) {
       $value = get_post_meta($post->ID, $key, true);
+      $placeholder = isset($field['placeholder']) ? $field['placeholder'] : '';
+      if ($field['type'] === 'checkbox') {
+        echo '<p><label><input type="checkbox" name="' . esc_attr($key) . '" value="1"' . checked($value, '1', false) . '> ' . esc_html($field['label']) . '</label></p>';
+        continue;
+      }
       echo '<p><label for="' . esc_attr($key) . '">' . esc_html($field['label']) . '</label><br>';
-      echo '<input type="' . esc_attr($field['type']) . '" id="' . esc_attr($key) . '" name="' . esc_attr($key) . '" value="' . esc_attr($value) . '" style="width:100%" placeholder="' . esc_attr($field['placeholder']) . '"></p>';
+      if ($field['type'] === 'select') {
+        echo '<select id="' . esc_attr($key) . '" name="' . esc_attr($key) . '" style="width:100%"><option value="">（一覧に載せない）</option>';
+        foreach ($field['options'] as $opt_value => $opt_label) {
+          echo '<option value="' . esc_attr($opt_value) . '"' . selected($value, $opt_value, false) . '>' . esc_html($opt_label) . '</option>';
+        }
+        echo '</select></p>';
+      } elseif ($field['type'] === 'textarea') {
+        echo '<textarea id="' . esc_attr($key) . '" name="' . esc_attr($key) . '" rows="5" style="width:100%" placeholder="' . esc_attr($placeholder) . '">' . esc_textarea($value) . '</textarea></p>';
+      } else {
+        echo '<input type="' . esc_attr($field['type']) . '" id="' . esc_attr($key) . '" name="' . esc_attr($key) . '" value="' . esc_attr($value) . '" style="width:100%" placeholder="' . esc_attr($placeholder) . '"></p>';
+      }
     }
   }, 'works', 'side');
 });
@@ -390,10 +451,24 @@ add_action('save_post_works', function ($post_id) {
     return;
   }
   foreach (tsumugu_works_fields() as $key => $field) {
-    if (isset($_POST[$key])) {
-      $value = $field['type'] === 'url' ? esc_url_raw($_POST[$key]) : sanitize_text_field($_POST[$key]);
-      update_post_meta($post_id, $key, $value);
+    if ($field['type'] === 'checkbox') {
+      update_post_meta($post_id, $key, isset($_POST[$key]) ? '1' : '');
+      continue;
     }
+    if (!isset($_POST[$key])) {
+      continue;
+    }
+    $raw = wp_unslash($_POST[$key]);
+    if ($field['type'] === 'url') {
+      $value = esc_url_raw($raw);
+    } elseif ($field['type'] === 'textarea') {
+      $value = sanitize_textarea_field($raw);
+    } elseif ($field['type'] === 'select') {
+      $value = array_key_exists($raw, $field['options']) ? $raw : '';
+    } else {
+      $value = sanitize_text_field($raw);
+    }
+    update_post_meta($post_id, $key, $value);
   }
 });
 
@@ -464,5 +539,24 @@ add_filter('wpcf7_spam', function ($spam, $submission = null) {
 add_action('pre_get_posts', function ($query) {
   if (!is_admin() && $query->is_main_query() && is_post_type_archive('works')) {
     $query->set('posts_per_page', 9);
+    $query->set('meta_query', tsumugu_works_card_meta_query());
   }
 });
+
+/**
+ * 「テキストだけで載せる」実績は詳細ページを持たない。開かれたら一覧の該当箇所へ移す
+ */
+add_action('template_redirect', function () {
+  if (is_singular('works') && get_post_meta(get_queried_object_id(), 'works_text_only', true) === '1') {
+    wp_safe_redirect(get_post_type_archive_link('works') . '#history', 301);
+    exit;
+  }
+});
+
+// サイトマップにも、詳細ページの無い実績を載せない
+add_filter('wp_sitemaps_posts_query_args', function ($args, $post_type) {
+  if ($post_type === 'works') {
+    $args['meta_query'] = tsumugu_works_card_meta_query();
+  }
+  return $args;
+}, 10, 2);

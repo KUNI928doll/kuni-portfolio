@@ -82,7 +82,11 @@
 
 .p-topStrength__title {
   font-family: $ff-en;
-  font-size: rem(20);
+  font-size: rem(17); // SP は見出しが 1 行に収まる大きさ
+
+  @include mq(md) {
+    font-size: rem(20);
+  }
   font-weight: $fw-medium;
   line-height: 1.3;
 }
@@ -98,10 +102,7 @@
   }
 }
 
-// 1番目のみ本文の行間が詰まっている（facts: lh 1.625／他は base 2.25）
-.p-topStrength__item:first-child .p-topStrength__text {
-  line-height: 1.625;
-}
+// 2026-11-25 文を差し替えたため、1 番目だけ行間を詰める指定（カンプ由来）は外して 4 つをそろえた
 
 // 見出し下の点線を、項目が表示されたあと左→右へ書く
 .p-topStrength__head::after {

@@ -3,6 +3,7 @@
 // 汎用ボタン（サイズは配置側が持つ）
 .c-btn {
   position: relative;
+  isolation: isolate; // hover の下地（z-index: -1）がボタンの背景の裏に回って見えなくなるのを防ぐ
   display: inline-flex;
   align-items: center;
   justify-content: center;

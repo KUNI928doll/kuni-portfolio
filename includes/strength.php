@@ -1,4 +1,4 @@
-<?php // includes/strength.php — セクション実装担当が埋める（所有ファイル） ?>
+<?php // includes/strength.php — 強み（見出しは「相手にとって良いこと」で書く） ?>
 <?php $img = get_theme_file_uri('/assets/img'); ?>
 <section class="p-topStrength p-top__strength" id="strength">
   <div class="l-container">
@@ -14,9 +14,9 @@
         </span>
         <div class="p-topStrength__head">
           <span class="p-topStrength__num js-reveal js-reveal--left" data-reveal-delay="150">1</span>
-          <h3 class="p-topStrength__title">チェック表による品質管理</h3>
+          <h3 class="p-topStrength__title">戻しの指摘が、少なくなります</h3>
         </div>
-        <p class="p-topStrength__text">制作前・制作中・納品前の各工程でチェック表を使用し、<br>レスポンシブ崩れや構造ミス、設定漏れなどを未然に防ぎます。<br>手戻りの少ない、安定した品質での納品を大切にしています。</p>
+        <p class="p-topStrength__text">制作前・制作中・納品前の各工程でチェック表を使い、表示崩れや構造ミス、設定漏れを、ご確認いただく前に潰します。確認にかかる手間を減らして、安定した品質でお渡しします。</p>
       </li>
       <li class="p-topStrength__item js-reveal" data-reveal-delay="120">
         <span class="p-topStrength__mark" aria-hidden="true">
@@ -24,9 +24,9 @@
         </span>
         <div class="p-topStrength__head">
           <span class="p-topStrength__num js-reveal js-reveal--left" data-reveal-delay="270">2</span>
-          <h3 class="p-topStrength__title">デザイン意図の再現力</h3>
+          <h3 class="p-topStrength__title">意図どおりに、直しやすく</h3>
         </div>
-        <p class="p-topStrength__text">デザインカンプの世界観や余白、文字組みを大切にしながら、HTML / CSS / WordPressを用いて忠実に再現します。<br>見た目だけでなく、更新しやすさや運用面も考慮したコーディングを心がけています。</p>
+        <p class="p-topStrength__text">余白や文字組みなど、デザインの意図を大切に再現します。BEM・SCSSで命名と構造をそろえ、あとから誰が触っても崩れにくいコードにします。</p>
       </li>
       <li class="p-topStrength__item js-reveal" data-reveal-delay="240">
         <span class="p-topStrength__mark" aria-hidden="true">
@@ -34,9 +34,9 @@
         </span>
         <div class="p-topStrength__head">
           <span class="p-topStrength__num js-reveal js-reveal--left" data-reveal-delay="390">3</span>
-          <h3 class="p-topStrength__title">進行・コミュニケーション</h3>
+          <h3 class="p-topStrength__title">進行の手間を、引き取ります</h3>
         </div>
-        <p class="p-topStrength__text">オンライン秘書としての経験を活かし、<br>Slack / Chatworkを用いた進捗共有・タスク整理・連絡対応が可能です。<br>「今どこまで進んでいるか」が常に見える状態を<br>意識しています。</p>
+        <p class="p-topStrength__text">オンライン秘書の経験を活かし、Slack・Chatworkなどで進み具合をこちらからご報告します。「今どこまで進んでいるか」が、いつでも分かる状態にします。</p>
       </li>
       <li class="p-topStrength__item js-reveal" data-reveal-delay="360">
         <span class="p-topStrength__mark" aria-hidden="true">
@@ -44,9 +44,9 @@
         </span>
         <div class="p-topStrength__head">
           <span class="p-topStrength__num js-reveal js-reveal--left" data-reveal-delay="510">4</span>
-          <h3 class="p-topStrength__title">修正・保守対応</h3>
+          <h3 class="p-topStrength__title">公開後も、続けてご相談を</h3>
         </div>
-        <p class="p-topStrength__text">既存サイトのテキスト・画像修正やレイアウト調整など、<br>公開後の軽微な修正にも柔軟に対応します。<br>長期的に相談しやすいパートナーであることを大切にしています。</p>
+        <p class="p-topStrength__text">テキストや画像の差し替え、ページの追加から保守まで、納品したところから続けて対応します。長く相談しやすいパートナーでありたいと考えています。</p>
       </li>
     </ul>
   </div>

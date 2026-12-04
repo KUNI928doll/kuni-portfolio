@@ -52,6 +52,16 @@
   font-weight: $fw-medium;
   background: linear-gradient(transparent 60%, rgba($color-white, 0.9) 60%);
 }
+// Chatwork の ID（フォーム以外の連絡手段）
+.p-topContact__chatwork {
+  margin-top: rem(16);
+  font-size: rem(13);
+  line-height: 1.6;
+
+  @include mq(md) {
+    font-size: rem(15);
+  }
+}
 // フォーム本体（CF7）の設置枠
 .p-topContact__form {
   margin-top: rem(48);

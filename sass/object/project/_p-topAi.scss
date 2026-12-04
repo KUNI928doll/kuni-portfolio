@@ -1,0 +1,85 @@
+@use 'global' as *;
+
+// AI の使い方（実装前・実装中・納品前の 3 段）
+.p-topAi {
+  padding-block: rem(96);
+  background: $color-white;
+
+  @include mq(md) {
+    padding-block: rem(120);
+  }
+}
+.p-topAi__lead {
+  margin-top: rem(32);
+  font-size: rem(15);
+  line-height: 1.9;
+
+  strong {
+    font-weight: $fw-medium;
+    background: linear-gradient(transparent 60%, $color-red 60%);
+  }
+
+  @include mq(md) {
+    margin-top: rem(40);
+    font-size: rem(17);
+  }
+}
+.p-topAi__list {
+  margin-top: rem(32);
+  display: grid;
+  gap: rem(16);
+
+  @include mq(md) {
+    margin-top: rem(48);
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(32);
+  }
+}
+.p-topAi__item {
+  display: flex;
+  flex-direction: column;
+  padding: rem(28) rem(24) rem(24);
+  background: $color-nearwhite;
+  border: 1px solid $color-shadow;
+  border-radius: rem(12);
+  box-shadow: rem(4) rem(6) rem(16) rgba($color-text, 0.06);
+}
+.p-topAi__when {
+  align-self: flex-start;
+  padding: rem(6) rem(14);
+  font-family: $ff-serif;
+  font-size: rem(14);
+  line-height: 1;
+  background: $color-green;
+  border-radius: 100vh;
+}
+.p-topAi__title {
+  margin-top: rem(16);
+  font-family: $ff-serif;
+  font-size: rem(18);
+  line-height: 1.5;
+}
+.p-topAi__text {
+  flex-grow: 1;
+  margin-top: rem(12);
+  font-size: rem(14);
+  line-height: 1.8;
+}
+.p-topAi__result {
+  margin-top: rem(16);
+  padding-top: rem(12);
+  font-size: rem(14);
+  line-height: 1.6;
+  border-top: 1px dashed $color-shadow;
+
+  &::before {
+    content: '→ ';
+  }
+}
+.p-topAi__tools {
+  margin-top: rem(24);
+  font-size: rem(13);
+  line-height: 1.6;
+  color: $color-gray;
+  text-align: right;
+}

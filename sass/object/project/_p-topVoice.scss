@@ -1,0 +1,121 @@
+@use 'global' as *;
+
+// お客様の声（横スクロール＋矢印ボタン。scroll-snap でカード単位に止まる）
+.p-topVoice {
+  padding-block: rem(96) rem(96);
+  background: $color-cream;
+
+  @include mq(md) {
+    padding-block: rem(120);
+  }
+}
+.p-topVoice__slider {
+  margin-top: rem(48);
+
+  @include mq(md) {
+    margin-top: rem(64);
+  }
+}
+.p-topVoice__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  gap: rem(16);
+  padding-bottom: rem(8); // カードの影が見切れないように
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &:focus-visible {
+    outline: 2px solid $color-gray;
+    outline-offset: rem(4);
+  }
+
+  @include mq(md) {
+    grid-auto-columns: calc((100% - #{rem(32)} * 2) / 3);
+    gap: rem(32);
+  }
+}
+.p-topVoice__card {
+  display: flex;
+  flex-direction: column;
+  padding: rem(28) rem(24) rem(24);
+  scroll-snap-align: start;
+  background: $color-white;
+  border: 1px solid $color-shadow;
+  border-radius: rem(12);
+  box-shadow: rem(4) rem(6) rem(16) rgba($color-text, 0.06);
+}
+.p-topVoice__num {
+  font-family: $ff-en;
+  font-size: rem(15);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: $color-gray;
+}
+.p-topVoice__text {
+  flex-grow: 1;
+  margin-top: rem(16);
+  font-size: rem(15);
+  line-height: 1.9;
+}
+.p-topVoice__from {
+  margin-top: rem(20);
+  padding-top: rem(12);
+  font-family: $ff-serif;
+  font-size: rem(14);
+  line-height: 1.5;
+  border-top: 1px dashed $color-shadow;
+}
+.p-topVoice__nav {
+  margin-top: rem(24);
+  display: flex;
+  justify-content: flex-end;
+  gap: rem(12);
+}
+.p-topVoice__arrow {
+  position: relative;
+  width: rem(48);
+  height: rem(48);
+  background: $color-white;
+  border: 1px solid $color-gray;
+  border-radius: 50%;
+  box-shadow: rem(3) rem(3) 0 $color-shadow;
+  cursor: pointer;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+
+  // 矢印（くの字）
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: rem(10);
+    height: rem(10);
+    border-top: 1.5px solid $color-text;
+    border-right: 1.5px solid $color-text;
+    translate: -65% -50%;
+    rotate: 45deg;
+  }
+
+  @include hover {
+    background: $color-green;
+  }
+  &:focus-visible {
+    outline: 2px solid $color-gray;
+    outline-offset: 2px;
+  }
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+.p-topVoice__arrow--prev::before {
+  translate: -35% -50%;
+  rotate: -135deg;
+}

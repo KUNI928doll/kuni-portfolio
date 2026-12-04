@@ -251,8 +251,53 @@ Tsumugu LP — main
   };
 
   /*-------------------------------------------------------------------
+  お客様の声のスライダー（横スクロール＋矢印。端では矢印を押せなくする）
+  --------------------------------------------------------------------*/
+  const initVoiceSlider = () => {
+    document.querySelectorAll('.js-voiceSlider').forEach((slider) => {
+      const track = slider.querySelector('.js-voiceTrack');
+      const prev = slider.querySelector('.js-voicePrev');
+      const next = slider.querySelector('.js-voiceNext');
+      if (!track || !prev || !next) return;
+      // 1 枚ぶん（カード幅＋すき間）だけ動かす
+      const step = () => {
+        const card = track.firstElementChild;
+        if (!card) return track.clientWidth;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return card.getBoundingClientRect().width + gap;
+      };
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth - 1;
+        prev.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft >= max;
+      };
+      prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+      next.addEventListener('click', () => track.scrollBy({ left: step() }));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+  };
+
+  /*-------------------------------------------------------------------
   init
   --------------------------------------------------------------------*/
+  // 実績一覧「これまでの制作実績」：種類のボタンでカードを絞り込む
+  const initWorksFilter = () => {
+    const buttons = document.querySelectorAll('.js-worksFilter');
+    const items = document.querySelectorAll('.js-worksHistoryItem');
+    if (!buttons.length || !items.length) return;
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        items.forEach((item) => {
+          item.hidden = filter !== 'all' && item.dataset.kind !== filter;
+        });
+      });
+    });
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     splitDots();
     initReveal();
@@ -261,6 +306,8 @@ Tsumugu LP — main
     initNavToggle();
     initSmoothScroll();
     initTotop();
+    initVoiceSlider();
+    initWorksFilter();
   });
   if (skipLoading) {
     // ローディングを出さないときは画像の読み込み完了（load）を待たずに本編を開始

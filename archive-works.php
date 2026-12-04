@@ -30,6 +30,9 @@
       <?php else : ?>
         <p class="p-worksArchive__empty">制作実績はまだありません。</p>
       <?php endif; ?>
+      <?php if (!is_paged()) : ?>
+        <?php get_template_part('includes/parts/works-history'); ?>
+      <?php endif; ?>
     </div>
   </section>
 </main>

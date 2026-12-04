@@ -4,6 +4,7 @@ $works_query = new WP_Query([
   'post_type'      => 'works',
   'posts_per_page' => 3,
   'no_found_rows'  => true,
+  'meta_query'     => tsumugu_works_card_meta_query(), // 「テキストだけで載せる」実績は出さない
 ]);
 $revealDelay = 0;
 ?>
@@ -46,6 +47,10 @@ $revealDelay = 0;
                   <p class="p-topWorks__client"><?php echo esc_html($client); ?></p>
                 <?php endif; ?>
                 <p class="p-topWorks__date"><?php echo esc_html(get_the_date('Y年n月')); ?></p>
+                <?php $point = get_post_meta(get_the_ID(), 'works_point', true); ?>
+                <?php if ($point) : ?>
+                  <p class="p-topWorks__point"><?php echo esc_html($point); ?></p>
+                <?php endif; ?>
               </div>
             </a>
           </li>
@@ -54,6 +59,22 @@ $revealDelay = 0;
       </ul>
       <?php wp_reset_postdata(); ?>
     <?php endif; ?>
+    <div class="p-topWorks__ongoing js-reveal">
+      <p class="p-topWorks__ongoingLabel">ただいま制作中</p>
+      <div class="p-topWorks__ongoingBody">
+        <p class="p-topWorks__ongoingTitle">不動産会社様 HP</p>
+        <p class="p-topWorks__ongoingText">WordPressオリジナルテーマ／物件情報をカスタム投稿で管理／チームでのコーディング<span class="p-topWorks__ongoingNote">※公開後に詳しく掲載します</span></p>
+      </div>
+    </div>
     <a class="c-btn p-topWorks__more js-reveal" href="<?php echo esc_url(get_post_type_archive_link('works')); ?>">もっと見る</a>
+    <?php
+    // 「これまでの制作実績」（一覧ページのテキストのカード）の件数
+    $history_count = tsumugu_works_history_count();
+    ?>
+    <?php if ($history_count) : ?>
+      <p class="p-topWorks__history js-reveal">
+        <a href="<?php echo esc_url(get_post_type_archive_link('works') . '#history'); ?>">制作・サイト改修の実績 全<?php echo esc_html($history_count); ?>件の一覧はこちら</a>
+      </p>
+    <?php endif; ?>
   </div>
 </section>

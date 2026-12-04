@@ -29,7 +29,8 @@ if (defined('WPCF7_VERSION')) {
         <span class="p-topContact__en">Contact</span>
         <span class="p-topContact__ja">お問い合わせ</span>
       </h2>
-      <p class="p-topContact__lead js-reveal" data-reveal-delay="120">単発のご依頼から継続的なお付き合いまで、<br>状況に合わせて無理なく対応いたします。<br>ちょっとしたご相談だけでも大歓迎です。<br>内容を拝見し、<strong class="p-topContact__leadStrong">2営業日以内</strong>にご連絡いたします。</p>
+      <p class="p-topContact__lead js-reveal" data-reveal-delay="120"><strong class="p-topContact__leadStrong">まずはメッセージで、お気軽にご相談ください。</strong><br>「この作業も頼める？」のひとことだけでも大丈夫です。<br>お役に立てるところを具体的にお返事します。<br>内容を拝見し、<strong class="p-topContact__leadStrong">2営業日以内</strong>にご連絡いたします。</p>
+      <p class="p-topContact__chatwork js-reveal" data-reveal-delay="160">Chatworkからもご連絡いただけます<br>（ID：5fet3udrzm6e）</p>
 
       <div class="p-topContact__form js-reveal" data-reveal-delay="200">
         <?php if ($cf7_form_id) : ?>
