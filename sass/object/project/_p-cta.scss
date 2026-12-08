@@ -1,0 +1,60 @@
+@use 'global' as *;
+
+/************************************************************************
+* 相談ボタン（セクションの途中に置く出口）
+* サービス内容・お客様の声の直後に置く。見た目は FV の相談ボタンと同じ塗り
+************************************************************************/
+
+.p-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(12);
+  margin-top: rem(48);
+
+  @include mq(md) {
+    margin-top: rem(64);
+  }
+}
+
+.p-cta__btn {
+  // SP は文が長いと枠からあふれるため、横の余白を詰めて折り返しも許す
+  // c-btn は inline-flex なので、文言のかたまり（span）は flex アイテムとして折り返す
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding-inline: rem(24);
+  font-family: $ff-serif;
+  font-size: rem(16);
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
+  background: $color-green;
+
+  // hover の下地はくすみレッド（FV の相談ボタンと同じ）
+  &::before {
+    background: $color-red;
+  }
+
+  @include mq(md) {
+    min-width: rem(220);
+    padding-inline: rem(40);
+    font-size: rem(18);
+  }
+}
+
+// 文言のかたまり。狭い画面でもこの区切りでだけ折り返す
+// flex-shrink: 0 がないと、かたまりが縮んで中（「相／談」など）で割れてしまう
+.p-cta__btnText {
+  flex-shrink: 0;
+}
+
+.p-cta__note {
+  font-size: rem(13);
+  line-height: 1.6;
+  text-align: center;
+  color: $color-gray;
+
+  @include mq(md) {
+    font-size: rem(14);
+  }
+}

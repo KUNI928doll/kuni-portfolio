@@ -32,5 +32,9 @@ $voices = [
         <button class="p-topVoice__arrow p-topVoice__arrow--next js-voiceNext" type="button" aria-label="次の声へ"></button>
       </div>
     </div>
+    <?php get_template_part('includes/parts/cta', null, [
+      'label' => 'まずはメッセージで相談する',
+      'note'  => '次の着手可能時期：いつでも対応可能',
+    ]); ?>
   </div>
 </section>

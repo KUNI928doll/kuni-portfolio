@@ -3512,6 +3512,61 @@ body.is-loaded .p-fv__pencil {
   transform: none;
 }
 
+/************************************************************************
+* 相談ボタン（セクションの途中に置く出口）
+* サービス内容・お客様の声の直後に置く。見た目は FV の相談ボタンと同じ塗り
+************************************************************************/
+.p-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 3rem;
+}
+@media (min-width: 768px) {
+  .p-cta {
+    margin-top: 4rem;
+  }
+}
+
+.p-cta__btn {
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding-inline: 1.5rem;
+  font-family: "Kiwi Maru", serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
+  background: #e5efeb;
+}
+.p-cta__btn::before {
+  background: #f1e4e2;
+}
+@media (min-width: 768px) {
+  .p-cta__btn {
+    min-width: 13.75rem;
+    padding-inline: 2.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+.p-cta__btnText {
+  flex-shrink: 0;
+}
+
+.p-cta__note {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  text-align: center;
+  color: #7d7a7a;
+}
+@media (min-width: 768px) {
+  .p-cta__note {
+    font-size: 0.875rem;
+  }
+}
+
 .p-page {
   padding-block: 3rem 6rem;
 }

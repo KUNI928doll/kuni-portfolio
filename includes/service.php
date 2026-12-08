@@ -47,4 +47,10 @@
       <img src="<?php echo $img; ?>/service-cross.svg" alt="" loading="lazy">
     </span>
   </div>
+  <div class="l-container">
+    <?php get_template_part('includes/parts/cta', null, [
+      'label' => ['この中にない作業も、', 'まずは相談する'],
+      'note'  => '次の着手可能時期：いつでも対応可能',
+    ]); ?>
+  </div>
 </section>
