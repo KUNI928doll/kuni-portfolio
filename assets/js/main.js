@@ -16,7 +16,7 @@ Tsumugu LP — main
   /*-------------------------------------------------------------------
   ローディング → 本体フェードイン → FV 演出開始
   --------------------------------------------------------------------*/
-  const MIN_LOADING_MS = 2500;
+  const MIN_LOADING_MS = 1800;
   const LOADED_KEY = 'tsumugu-loaded';
   // 同じタブで 2 ページ目以降はローディングを出さない（head のインラインスクリプトで判定済み）
   const skipLoading = document.documentElement.classList.contains('is-loadingSkip');
@@ -52,9 +52,9 @@ Tsumugu LP — main
       document.body.classList.remove('is-fvHold');
       document.body.classList.add('is-loaded');
     };
-    // ノートが開く演出（1 秒）が終わってから始める。開いている最中だとカバーに隠れて
-    // キャッチのせり上がりが見えない
-    setTimeout(markLoaded, skipLoading ? 60 : 1150);
+    // ノートが開く演出（1 秒）の途中から始める。開ききるまで待つと、ノートは開いたのに
+    // 中身が無い時間が 1.8 秒できてしまい、遅く感じるため
+    setTimeout(markLoaded, skipLoading ? 60 : 700);
     // 保険: 何かで演出が始まらなくても、キャッチが見えないまま残らないようにする
     setTimeout(markLoaded, 6000);
   };

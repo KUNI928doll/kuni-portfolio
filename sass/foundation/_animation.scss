@@ -102,7 +102,7 @@ $reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 .js-afterTyping {
   body.is-loaded & {
-    animation: fadeInLate 0.9s ease 2.2s backwards;
+    animation: fadeInLate 0.9s ease 1.4s backwards;
   }
 }
 

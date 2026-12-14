@@ -73,12 +73,14 @@ $fv-ease: cubic-bezier(0.55, 0.01, 0, 1);
     transform: none;
   }
 }
+// 帯は左右を同時に動かすので、見えている幅は 30% のまま変わらない
+// （left + right の和が常に 70% になる。始めと終わりは要素の外にいるので見えない）
 @keyframes fvBand {
   from {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(0 100% 0 -30%);
   }
   to {
-    clip-path: inset(0 0 0 100%);
+    clip-path: inset(0 -30% 0 100%);
   }
 }
 
@@ -106,15 +108,26 @@ $fv-ease: cubic-bezier(0.55, 0.01, 0, 1);
 .p-fv__catchInner {
   position: relative; // ABS_ANCHOR: ② の帯（::after）の基準
   display: inline-block;
+  isolation: isolate; // 帯（::after）を z-index: -1 で文字の下に敷くため
 
-  // ② くすみグリーンの帯が左→右へワイプして文字が現れる
-  // 既定は「ワイプ後」（帯なし）。演出中だけ @keyframes で左から引く
+  // ② 文字が読めるようになったあと、くすみグリーンの帯が左→右へサッと走り抜ける
+  // 文字より先に帯を出すと、いちばん読ませたい一文が最後まで読めないため、順番は「文字 → 帯」
+  // 帯は文字の「後ろ」を通す（z-index: -1）。前を通すと通過中だけ文字が欠けて読めなくなる
+  // 既定は「走り抜けたあと」（帯なし）。演出中だけ @keyframes で通す
+  // 高さは行の高さ（line-height 1.958）ではなく文字の大きさに合わせる。
+  // 行いっぱいだと帯が縦に伸びすぎて「大きな四角」に見え、マーカーに見えないため。
+  // Safari 対策もかねて .p-fv__mark と同じ「高さ固定 + top:50% + translateY」で載せる
   &::after {
     content: '';
     position: absolute;
-    inset: rem(-2) rem(-6);
+    top: 50%;
+    right: rem(-6);
+    left: rem(-6);
+    z-index: -1;
+    height: em(62, 48);
     background: $color-green;
-    clip-path: inset(0 0 0 100%);
+    clip-path: inset(0 -30% 0 100%);
+    transform: translateY(-50%);
   }
 }
 // ① 行ごとに下からせり上がる
@@ -123,14 +136,14 @@ body.is-loaded {
     animation: fvRise 1.2s $fv-ease 0.4s backwards;
 
     &::after {
-      animation: fvBand 1.1s $fv-ease 1.2s backwards;
+      animation: fvBand 0.8s ease-in-out 1.5s backwards;
     }
   }
   .p-fv__catchLine:nth-of-type(2) .p-fv__catchInner {
     animation: fvRise 1.2s $fv-ease 0.5s backwards;
 
     &::after {
-      animation: fvBand 1.1s $fv-ease 1.3s backwards;
+      animation: fvBand 0.8s ease-in-out 1.6s backwards;
     }
   }
 }
@@ -273,7 +286,7 @@ $fv-draw-ease: cubic-bezier(0.45, 0, 0.2, 1);
 
 .p-fv__underline {
   clip-path: inset(-50% 100% -50% 0);
-  transition: clip-path 1.1s $fv-draw-ease 2.4s;
+  transition: clip-path 1.1s $fv-draw-ease 1.6s;
 
   body.is-loaded & {
     clip-path: inset(-50% 0 -50% 0);
@@ -282,7 +295,7 @@ $fv-draw-ease: cubic-bezier(0.45, 0, 0.2, 1);
 .p-fv__pencil {
   opacity: 0;
   transform: translateX(rem(-280)); // SP の移動量（下線の長さに合わせる）
-  transition: transform 1.1s $fv-draw-ease 2.4s, opacity 0.3s ease 2.4s;
+  transition: transform 1.1s $fv-draw-ease 1.6s, opacity 0.3s ease 1.6s;
 
   @include mq(md) {
     transform: translateX(rem(-590));
