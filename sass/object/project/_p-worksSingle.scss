@@ -99,6 +99,31 @@
   }
 }
 
+// 2枚目に置くデモ動画。枠の外側にキャプションを出すので、影と角丸は video 本体に移す
+.p-worksSingle__img--video {
+  overflow: visible;
+  border-radius: 0;
+  box-shadow: none;
+
+  video {
+    border-radius: rem(10);
+    box-shadow: rem(4) rem(6) rem(20) rgba($color-text, 0.12);
+  }
+}
+
+// 「実際の動きのデモ」の一行。1枚目のモックアップと見分けがつくように添える
+.p-worksSingle__caption {
+  margin-top: rem(10);
+  font-size: rem(12);
+  line-height: 1.6;
+  text-align: center;
+  color: $color-gray;
+
+  @include mq(md) {
+    font-size: rem(13);
+  }
+}
+
 // 制作情報の表（URL / 担当範囲 / 使用技術 / 制作期間 / 実装のポイント）
 .p-worksSingle__info {
   margin-top: rem(40);

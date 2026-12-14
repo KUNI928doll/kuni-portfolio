@@ -53,12 +53,20 @@
               <p class="p-worksSingle__summary">（<?php echo esc_html($work_summary); ?>）</p>
             <?php endif; ?>
           </div>
+          <?php
+          // 1枚目はアイキャッチ（4デバイスのモックアップ）、2枚目にデモ動画を置く。
+          // view-transition-name は一覧カードの figure と1対1で対応させる必要があるので、
+          // 同じページに2つ出さない。アイキャッチがある記事はそちらに、無い記事は動画側に付ける。
+          $vt_style = ' style="view-transition-name: work-' . get_the_ID() . ';"';
+          ?>
+          <?php if (has_post_thumbnail()) : ?>
+            <figure class="p-worksSingle__img"<?php echo $vt_style; ?>><?php the_post_thumbnail('large'); ?></figure>
+          <?php endif; ?>
           <?php if ($work_video) : ?>
-            <figure class="p-worksSingle__img" style="view-transition-name: work-<?php the_ID(); ?>;">
-              <video class="p-worksSingle__video" src="<?php echo esc_url($work_video); ?>"<?php if (has_post_thumbnail()) : ?> poster="<?php echo esc_url(get_the_post_thumbnail_url(null, 'large')); ?>"<?php endif; ?> autoplay loop muted playsinline aria-label="<?php echo esc_attr(get_the_title() . 'の動きが確認できるデモ動画'); ?>"></video>
+            <figure class="p-worksSingle__img p-worksSingle__img--video"<?php echo has_post_thumbnail() ? '' : $vt_style; ?>>
+              <video class="p-worksSingle__video" src="<?php echo esc_url($work_video); ?>" autoplay loop muted playsinline aria-label="<?php echo esc_attr(get_the_title() . 'の動きが確認できるデモ動画'); ?>"></video>
+              <figcaption class="p-worksSingle__caption">実際の動きのデモ</figcaption>
             </figure>
-          <?php elseif (has_post_thumbnail()) : ?>
-            <figure class="p-worksSingle__img" style="view-transition-name: work-<?php the_ID(); ?>;"><?php the_post_thumbnail('large'); ?></figure>
           <?php endif; ?>
           <?php if ($work_client || $work_date || $work_role || $work_design || $work_period || $work_tools || $work_tech || $work_url || $work_url_note || $has_content) : ?>
             <dl class="p-worksSingle__info">
