@@ -2643,6 +2643,100 @@ body.is-loaded .p-fv__pencil {
   font-weight: 400;
 }
 
+/************************************************************************
+* こんなことも、お任せいただけます（頼める作業の一覧）
+* ベン図は PC で絶対配置のため、その外側（l-container 内）に独立して置く
+************************************************************************/
+.p-topService__more {
+  position: relative;
+  z-index: 1;
+  margin-top: 3rem;
+  padding: 1.75rem 1.25rem;
+  border-radius: 1rem;
+  background: #e5efeb;
+}
+@media (min-width: 768px) {
+  .p-topService__more {
+    margin-top: 4.5rem;
+    padding: 2.5rem 3rem;
+  }
+}
+
+.p-topService__moreTitle {
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .p-topService__moreTitle {
+    font-size: 1.375rem;
+  }
+}
+
+.p-topService__moreGrid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 768px) {
+  .p-topService__moreGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .p-topService__moreGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.p-topService__moreGroupTitle {
+  padding-bottom: 0.5rem;
+  border-bottom: 0.0625rem solid #b5b2b2;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+@media (min-width: 768px) {
+  .p-topService__moreGroupTitle {
+    font-size: 1rem;
+  }
+}
+
+.p-topService__moreList {
+  margin-top: 0.875rem;
+}
+
+.p-topService__moreItem {
+  position: relative;
+  padding-left: 1.125rem;
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+.p-topService__moreItem:not(:first-child) {
+  margin-top: 0.625rem;
+}
+.p-topService__moreItem::before {
+  content: "";
+  position: absolute;
+  top: 0.6875rem;
+  left: 0;
+  width: 0.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #4f7d6b;
+}
+@media (min-width: 768px) {
+  .p-topService__moreItem {
+    font-size: 0.9375rem;
+  }
+  .p-topService__moreItem::before {
+    top: 0.75rem;
+  }
+}
+
 .p-topService__subheading::after {
   clip-path: inset(-50% 100% -50% 0);
   transition: clip-path 1s cubic-bezier(0.45, 0, 0.2, 1) 0.3s;

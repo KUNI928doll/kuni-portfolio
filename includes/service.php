@@ -1,5 +1,41 @@
 <?php // includes/service.php — サービス内容セクション（所有ファイル） ?>
 <?php $img = get_theme_file_uri('/assets/img'); ?>
+<?php
+// 「こんなことも、お任せいただけます」
+// 営業の返信で「みんな同じような内容で、何ができる人なのか判断ができない」と言われたため、
+// 人柄や姿勢ではなく「頼める作業の名前」で並べる。
+// 相手が今その案件を持っていなくても、必要になったときに思い出せる粒度にする。
+// 並べたのは、公開OKの実績か、実際に対応した記録で裏が取れるものだけ。最終確認 2026-12-15
+$service_more = [
+  [
+    'title' => 'WordPress',
+    'items' => [
+      'オリジナルテーマの制作（カスタム投稿・タクソノミー・管理画面の調整）',
+      '既存テーマで作られたサイトの改修・ページ追加',
+      'お問い合わせ・予約フォームのPHP自前実装',
+      'プラグインの更新、WordPress本体のバージョンアップ対応',
+    ],
+  ],
+  [
+    'title' => '公開・サーバーまわり',
+    'items' => [
+      'サーバーへの公開作業（バックアップ・アップロード・公開後の表示確認）',
+      'サーバー移設、ドメイン・SSLの設定',
+      '表示崩れ・不具合の原因調査',
+    ],
+  ],
+  [
+    'title' => '進行まわり',
+    'items' => [
+      '着手前の確認事項の洗い出し（デザインを読んで質問リストにする）',
+      '納品日から逆算したスケジュールの作成',
+      'クライアント様・ディレクター様とのやり取りの代行',
+      '見積もり・ご提案資料の作成',
+      '他のコーダーさんの納品物チェック',
+    ],
+  ],
+];
+?>
 <section class="p-topService p-top__service" id="service">
   <span class="p-topService__divider js-draw" aria-hidden="true"></span>
   <div class="l-container">
@@ -48,6 +84,22 @@
     </span>
   </div>
   <div class="l-container">
+    <?php // ベン図（PC は絶対配置）には触れないよう、その外側に独立して置く ?>
+    <div class="p-topService__more">
+      <h3 class="p-topService__moreTitle js-reveal js-reveal--up">こんなことも、お任せいただけます</h3>
+      <div class="p-topService__moreGrid">
+        <?php foreach ($service_more as $i => $group) : ?>
+          <div class="p-topService__moreGroup js-reveal" data-reveal-delay="<?php echo (int) $i * 120; ?>">
+            <h4 class="p-topService__moreGroupTitle"><?php echo esc_html($group['title']); ?></h4>
+            <ul class="p-topService__moreList">
+              <?php foreach ($group['items'] as $item) : ?>
+                <li class="p-topService__moreItem"><?php echo esc_html($item); ?></li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
     <?php get_template_part('includes/parts/cta', null, [
       'label' => ['この中にない作業も、', 'まずは相談する'],
       'note'  => '次の着手可能時期：いつでも対応可能',
