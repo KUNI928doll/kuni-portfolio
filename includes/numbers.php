@@ -8,7 +8,7 @@ $numbers = [
   ['label' => '制作・修正の実績', 'num' => (string) tsumugu_works_history_count(), 'unit' => '件'],
   ['label' => 'WordPressの最大規模', 'num' => '42', 'unit' => 'ページ'],
   ['label' => '保守中のサイト', 'num' => '8', 'unit' => 'サイト'],
-  ['label' => '進行中の案件', 'num' => '4', 'unit' => '件'],
+  ['label' => '進行中の案件', 'num' => '2', 'unit' => '件'],   // 本人確認 2026-12-15
 ];
 $promises = [
   ['title' => '質問は、1回にまとめて', 'text' => '着手前にデザインと仕様を読み込み、分からない点をまとめてご質問します。'],
