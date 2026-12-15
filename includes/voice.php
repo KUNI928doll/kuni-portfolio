@@ -34,7 +34,7 @@ $voices = [
     </div>
     <?php get_template_part('includes/parts/cta', null, [
       'label' => 'まずはメッセージで相談する',
-      'note'  => '次の着手可能時期：いつでも対応可能',
+      'note'  => '小さな修正からサイト1本まで、今週から着手できます',
     ]); ?>
   </div>
 </section>
