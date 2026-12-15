@@ -1,0 +1,82 @@
+<?php // includes/continuity.php — 公開したあと（制作から、どこまで任されているか） ?>
+<?php
+// 「何ができるか」を並べるだけでは、どこまで任せられるかが伝わらない。
+// 実際に任される範囲が広がった案件を、時系列でそのまま出す。
+// 売上が立っているのは、新規よりも「すでに関わっている相手から仕事が広がる」経路のため、
+// サイトでもその経路を見せる（2026-12-15）。
+//
+// 載せたのは、社名・URLとも公開OKを確認できている案件だけ（2026-11-19 本人「公開してよい」）。
+// 改ざん復旧の案件は「感染した話を前面に出さない」決まりのため、ここには出さない。
+// 保守の中身は、相手からは見えない作業（確認・判断・戻せる状態の用意）まで書く。最終確認 2026-12-15
+
+$continuity_steps = [
+  [
+    'when'  => '2025年2月',
+    'title' => 'ホームページを制作',
+    'text'  => 'WordPressのオリジナルテーマを一から制作（トップ＋下層5ページ・3週間）。目的別に6つのカテゴリで整理し、問い合わせを公式LINEに集約しました。',
+  ],
+  [
+    'when'  => '公開後',
+    'title' => '保守をお任せいただく',
+    'text'  => 'プラグインの更新、WordPress本体のバージョンアップ、表示崩れや不具合が出たときの原因調査。',
+  ],
+  [
+    'when'  => '2026年1月〜',
+    'title' => 'Webまわりの作業ごと引き取り',
+    'text'  => 'お知らせ・記事の入稿、毎月変わるページの差し替え、公式LINEの月次配信、そのほかの事務まで。いまは教室の事務としてご連絡しています。',
+  ],
+];
+
+// 保守で毎月していること（相手からは見えないが、実際にやっている作業）
+$continuity_maintenance = [
+  [
+    'title' => 'WordPress本体・プラグインの更新',
+    'text'  => '現行環境の確認 → バックアップ → 互換性の確認 → 更新 → 動作確認 → 元に戻せる状態の用意 → ご報告まで。',
+  ],
+  [
+    'title' => '脆弱性の情報は、調べてからご連絡',
+    'text'  => '報告をそのまま転送しても判断できないので、担当しているサイトが対象に当たるかを調べてからご連絡します。',
+  ],
+  [
+    'title' => '不具合が出たときの原因調査と復旧',
+    'text'  => '表示崩れ・エラー・サーバーまわりまで、どこで起きているかを切り分けてから直します。',
+  ],
+];
+?>
+<section class="p-topContinuity p-top__continuity" id="continuity">
+  <div class="l-container">
+    <h2 class="c-sectionTitle js-reveal js-reveal--stamp">
+      <span class="c-sectionTitle__ja">公開したあと</span>
+      <span class="c-sectionTitle__en">After</span>
+      <span class="c-sectionTitle__curl" aria-hidden="true"></span>
+    </h2>
+    <p class="p-topContinuity__lead js-reveal js-reveal--up">作ってお渡しして終わり、ではありません。<br>公開したあとも続けてお任せいただいています。<br>いちばん長いおつきあいの1社で、いまどこまで引き取っているかを、そのまま載せます。</p>
+
+    <div class="p-topContinuity__case js-reveal">
+      <p class="p-topContinuity__caseName">こっしー こども英会話様<span class="p-topContinuity__caseNote">（横浜市南区・こども英会話教室）</span></p>
+      <ol class="p-topContinuity__steps">
+        <?php foreach ($continuity_steps as $i => $step) : ?>
+          <li class="p-topContinuity__step js-reveal" data-reveal-delay="<?php echo (int) $i * 150; ?>">
+            <p class="p-topContinuity__when"><?php echo esc_html($step['when']); ?></p>
+            <h3 class="p-topContinuity__stepTitle"><?php echo esc_html($step['title']); ?></h3>
+            <p class="p-topContinuity__stepText"><?php echo esc_html($step['text']); ?></p>
+          </li>
+        <?php endforeach; ?>
+      </ol>
+      <p class="p-topContinuity__caseEnd">最初はコーディングのご依頼でした。いまは教室の事務として、毎月のご連絡までお任せいただいています。</p>
+    </div>
+
+    <div class="p-topContinuity__maintenance js-reveal">
+      <h3 class="p-topContinuity__maintenanceTitle">保守で、毎月していること</h3>
+      <p class="p-topContinuity__maintenanceLead">「何も起きていない状態」を保つための作業なので、表からは見えません。何をしているかを先にお伝えします。</p>
+      <ul class="p-topContinuity__maintenanceList">
+        <?php foreach ($continuity_maintenance as $i => $item) : ?>
+          <li class="p-topContinuity__maintenanceItem js-reveal" data-reveal-delay="<?php echo (int) $i * 120; ?>">
+            <p class="p-topContinuity__maintenanceItemTitle"><?php echo esc_html($item['title']); ?></p>
+            <p class="p-topContinuity__maintenanceItemText"><?php echo esc_html($item['text']); ?></p>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -5,6 +5,7 @@
   <?php get_template_part('includes/works'); ?>
   <?php get_template_part('includes/strength'); ?>
   <?php get_template_part('includes/service'); ?>
+  <?php get_template_part('includes/continuity'); ?>
   <?php get_template_part('includes/voice'); ?>
   <?php get_template_part('includes/flow'); ?>
   <?php get_template_part('includes/ai'); ?>

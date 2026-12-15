@@ -1,0 +1,254 @@
+@use 'global' as *;
+
+/************************************************************************
+* 公開したあと（Continuity）— 制作から、どこまで任されているか
+* service（頼める作業の一覧）と voice（お客様の声）の間に置く
+* voice の背景がクリームなので、下端の箱はくすみグリーンにして色を続けない
+************************************************************************/
+
+.p-topContinuity {
+  padding-block: rem(60);
+
+  @include mq(md) {
+    padding-block: rem(100);
+  }
+}
+
+.p-topContinuity__lead {
+  margin-top: rem(24);
+  font-size: rem(16);
+  line-height: 1.9;
+
+  @include mq(md) {
+    margin-top: rem(32);
+    text-align: center;
+  }
+
+  // SP は幅が足りず不自然な位置で切れるため、改行は PC だけにする
+  br {
+    @include mq(under-md) {
+      display: none;
+    }
+  }
+}
+
+/* ── 1社の時系列 ───────────────────────────────── */
+
+.p-topContinuity__case {
+  margin-top: rem(32);
+  padding: rem(24) rem(20);
+  border: rem(1) solid $color-shadow;
+  border-radius: rem(16);
+  background: $color-nearwhite;
+
+  @include mq(md) {
+    margin-top: rem(48);
+    padding: rem(40) rem(48);
+  }
+}
+
+.p-topContinuity__caseName {
+  font-family: $ff-serif;
+  font-size: rem(17);
+  line-height: 1.6;
+
+  @include mq(md) {
+    font-size: rem(20);
+  }
+}
+
+.p-topContinuity__caseNote {
+  display: block;
+  font-family: $ff-sans;
+  font-size: rem(13);
+  color: $color-gray;
+
+  @include mq(md) {
+    display: inline;
+    margin-left: rem(8);
+    font-size: rem(14);
+  }
+}
+
+.p-topContinuity__steps {
+  display: grid;
+  gap: rem(20);
+  margin-top: rem(24);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(24);
+    margin-top: rem(36);
+  }
+}
+
+.p-topContinuity__step {
+  position: relative;
+  padding-left: rem(30);
+
+  // 時期を示す丸
+  &::before {
+    content: '';
+    position: absolute;
+    top: rem(7);
+    left: 0;
+    z-index: 1;
+    width: rem(13);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: $color-green-dark;
+  }
+
+  // SP は縦の線でつなぐ（高さは次の項目まで＝自分の高さ + gap）
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: rem(7);
+    left: rem(6);
+    width: rem(1);
+    height: calc(100% + #{rem(20)});
+    background: $color-line;
+  }
+
+  @include mq(md) {
+    padding-top: rem(28);
+    padding-left: 0;
+    border-top: rem(1) solid $color-line;
+
+    &::before {
+      top: rem(-7);
+    }
+    // PC は上の罫線が流れをつくるので、縦線は消す
+    &:not(:last-child)::after {
+      display: none;
+    }
+  }
+}
+
+.p-topContinuity__when {
+  font-family: $ff-en;
+  font-size: rem(14);
+  font-weight: $fw-medium;
+  letter-spacing: 0.04em;
+  color: $color-green-dark;
+
+  @include mq(md) {
+    font-size: rem(15);
+  }
+}
+
+.p-topContinuity__stepTitle {
+  margin-top: rem(4);
+  font-size: rem(16);
+  font-weight: $fw-medium;
+  line-height: 1.6;
+
+  @include mq(md) {
+    font-size: rem(17);
+  }
+}
+
+.p-topContinuity__stepText {
+  margin-top: rem(8);
+  font-size: rem(14);
+  line-height: 1.9;
+
+  @include mq(md) {
+    font-size: rem(15);
+  }
+}
+
+.p-topContinuity__caseEnd {
+  margin-top: rem(24);
+  padding-top: rem(20);
+  border-top: rem(1) dashed $color-line;
+  font-size: rem(14);
+  font-weight: $fw-medium;
+  line-height: 1.9;
+
+  @include mq(md) {
+    margin-top: rem(36);
+    padding-top: rem(24);
+    font-size: rem(16);
+    text-align: center;
+  }
+}
+
+/* ── 保守で毎月していること ─────────────────────── */
+
+.p-topContinuity__maintenance {
+  margin-top: rem(32);
+  padding: rem(28) rem(20);
+  border-radius: rem(16);
+  background: $color-green;
+
+  @include mq(md) {
+    margin-top: rem(48);
+    padding: rem(40) rem(48);
+  }
+}
+
+.p-topContinuity__maintenanceTitle {
+  font-family: $ff-serif;
+  font-size: rem(18);
+  line-height: 1.6;
+  text-align: center;
+
+  @include mq(md) {
+    font-size: rem(22);
+  }
+}
+
+.p-topContinuity__maintenanceLead {
+  margin-top: rem(12);
+  font-size: rem(14);
+  line-height: 1.9;
+
+  @include mq(md) {
+    margin-top: rem(16);
+    font-size: rem(15);
+    text-align: center;
+  }
+}
+
+.p-topContinuity__maintenanceList {
+  display: grid;
+  gap: rem(20);
+  margin-top: rem(24);
+
+  @include mq(md) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(32);
+    margin-top: rem(32);
+  }
+
+  // タブレット幅は 3 列だと「→」で並べた手順が細かく折り返すため 2 列にする
+  @include mq(only-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.p-topContinuity__maintenanceItem {
+  padding-top: rem(14);
+  border-top: rem(2) solid $color-green-dark;
+}
+
+.p-topContinuity__maintenanceItemTitle {
+  font-size: rem(15);
+  font-weight: $fw-medium;
+  line-height: 1.6;
+
+  @include mq(md) {
+    font-size: rem(16);
+  }
+}
+
+.p-topContinuity__maintenanceItemText {
+  margin-top: rem(8);
+  font-size: rem(14);
+  line-height: 1.9;
+
+  @include mq(md) {
+    font-size: rem(15);
+  }
+}

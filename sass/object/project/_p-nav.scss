@@ -20,6 +20,10 @@
     width: min(rem(260), 78vw);
     padding: rem(96) rem(24) rem(32);
     gap: rem(14);
+    // 画面の縦が短い端末（320×568 など）では項目が入りきらないので中でスクロールさせる。
+    // 指定が無いと、いちばん下の項目がはみ出したまま押せなくなる
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transform: none;
     background: $color-nearwhite;
     box-shadow: rem(-6) 0 rem(24) rgba($color-text, 0.12);
@@ -118,7 +122,8 @@ body.is-navOpen .p-navToggle__bar:nth-child(3) {
   @include mq(under-lg) {
     animation: none !important;
   }
-  @for $i from 1 through 6 {
+  // 項目の数ぶん回す（増やしたときに、最後の項目だけ演出なしで出てしまうのを防ぐ）
+  @for $i from 1 through 8 {
     &:nth-child(#{$i}) {
       body.is-loaded & {
         animation: navSlideIn 0.5s ease #{0.2 + ($i - 1) * 0.15}s backwards;
