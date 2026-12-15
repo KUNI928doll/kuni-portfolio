@@ -1,11 +1,49 @@
 @use 'global' as *;
 
+/*
+ * 右下の「TOPへ」（c-totop）と、このナビは同じ右端の列にいる。
+ * 画面の縦が短いと最後の項目が「TOPへ」の下に隠れて押せなくなるため、
+ * ナビの高さを数字で持っておき、重ならない位置に置く。
+ * 項目を増やしたら $nav-count を直す。
+ */
+$nav-count: 8;
+// 項目 1 つの高さ：文字 24 ＋ 上下 padding 12 ＋ 枠線 1
+$nav-item: 24 + 12 * 2 + 1 * 2;
+$nav-gap: 20;
+$nav-height: $nav-count * $nav-item + ($nav-count - 1) * $nav-gap;
+
+// 縦が短い画面用の小さい版：文字 18 ＋ 上下 padding 8 ＋ 枠線 1
+$nav-item-sm: 18 + 8 * 2 + 1 * 2;
+$nav-gap-sm: 12;
+$nav-height-sm: $nav-count * $nav-item-sm + ($nav-count - 1) * $nav-gap-sm;
+
+// 右下の「TOPへ」が占める縦の場所（ボタン 132px ＋ 画面下の余白 24px）
+$totop-space: 132 + 24;
+// 「TOPへ」との間に空けるすき間
+$totop-gap: 16;
+// 画面の上端から空ける最小の余白
+$nav-top-min: 24;
+
+// ナビの中心をどこに置くか。
+// 画面が高いときは中央（50%）、低いときは「TOPへ」の上に収まる位置まで上げる。
+// 上げすぎて頭が切れないよう下限も置く（下限が上限を超えたら下限が勝つ）。
+@function nav-top($height) {
+  @return clamp(
+    #{rem($height * 0.5 + $nav-top-min)},
+    50%,
+    calc(100% - #{rem($height * 0.5 + $totop-space + $totop-gap)})
+  );
+}
+
+// 小さい版に切り替える画面の高さ：ふつうの大きさが収まらなくなる手前
+$nav-sm-max-height: $nav-height + $totop-space + $totop-gap + $nav-top-min - 1;
+
 // 右サイド縦型フローティングナビ
 .p-nav {
   position: fixed;
-  top: 50%;
   right: rem(24);
   z-index: 45;
+  top: nav-top($nav-height);
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
@@ -165,4 +203,21 @@ body.is-navOpen .p-navToggle__bar:nth-child(3) {
 
 .p-nav__link--contact {
   background: $color-green;
+}
+
+/*
+ * 縦が短い PC 画面では、ふつうの大きさのナビと「TOPへ」が両方入らない。
+ * （1366×768 のノートパソコンも、ブラウザの枠を引くと表示領域は 660px 前後になる）
+ * 項目を一回り小さくして、重ならないようにする。
+ */
+@media (min-width: #{$bp-lg}) and (max-height: #{$nav-sm-max-height}px) {
+  .p-nav {
+    top: nav-top($nav-height-sm);
+    gap: rem($nav-gap-sm);
+  }
+
+  .p-nav__link {
+    padding-block: rem(8);
+    font-size: rem(18);
+  }
 }
