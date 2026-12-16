@@ -18,7 +18,7 @@
   <header class="l-header">
     <div class="l-header__logo">
       <a href="<?php echo is_front_page() ? '#top' : esc_url(home_url('/')); ?>">
-        <img src="<?php echo $img; ?>/logo.png" alt="Tsumugu">
+        <img src="<?php echo $img; ?>/logo-mark.svg" alt="Tsumugu">
       </a>
     </div>
   </header>

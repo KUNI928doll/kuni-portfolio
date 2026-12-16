@@ -8,7 +8,14 @@
   z-index: 40;
   display: flex;
   justify-content: center;
-  padding-top: rem(12);
+  // ロゴ画像（logo-mark.svg）は絵のまわりだけに切ってあり、
+  // 以前の logo.png のような上側の透明余白を持たない。
+  // その余白のぶんをここで足して、緑の帯の中の見た目の位置を変えずに保つ。
+  padding-top: rem(31);
+
+  @include mq(md) {
+    padding-top: rem(37);
+  }
 }
 
 .l-header__logo {
