@@ -36,9 +36,42 @@ add_filter('document_title_parts', function ($parts) {
   if (is_404()) {
     $parts['title'] = 'ページが見つかりませんでした';
   }
+  // 実績ページ：「株式会社○○ HP」だけでは、何を作った実績なのか検索結果から分からない。
+  // 担当した内容から短い言葉を足して、探している人の検索語に当たるようにする
+  if (is_singular('works')) {
+    $suffix = tsumugu_works_title_suffix(get_the_ID());
+    if ($suffix) {
+      $parts['title'] .= '｜' . $suffix;
+    }
+  }
+  // 実績カテゴリ：「Web サイト」だけでは何のページか分からない
+  if (is_tax('works_cat')) {
+    $parts['title'] .= 'の制作実績';
+  }
   $parts['site'] = '＜.Tsumugu＞';
   return $parts;
 });
+
+/**
+ * 実績ページのタイトルに足す短い言葉を、担当内容（works_role）から決める。
+ * 手入力の項目を増やさずに済むよう、すでに入っている担当内容から組み立てる。
+ */
+function tsumugu_works_title_suffix($post_id) {
+  $role = (string) get_post_meta($post_id, 'works_role', true);
+  if ($role === '') {
+    return '';
+  }
+  if (strpos($role, 'オリジナルテーマ') !== false) {
+    return 'WordPressオリジナルテーマ制作';
+  }
+  if (strpos($role, 'WordPress') !== false) {
+    return 'WordPress実装・コーディング';
+  }
+  if (strpos($role, 'LP') !== false) {
+    return 'LPコーディング';
+  }
+  return 'コーディング';
+}
 add_filter('document_title_separator', function () {
   return '｜';
 });
@@ -50,6 +83,13 @@ add_filter('document_title_separator', function () {
 add_action('wp_head', function () {
   $site_name = '＜.Tsumugu＞';
   $default_desc = 'つくるだけで終わらせない、伴走型Webコーダー ＜.Tsumugu＞ のポートフォリオ。HTML / CSS / WordPress のコーディングから進行サポートまで、制作会社様・デザイナー様からの外注・部分依頼に対応しています。';
+
+  // 実績カテゴリごとの説明文。ここに無いカテゴリは、下のほうで名前から組み立てる
+  $works_cat_desc = [
+    'website'   => '＜.Tsumugu＞ が手がけたWebサイトの制作実績。企業サイト・サービスサイトのコーディングから、WordPress での実装、公開後の保守までを担当した案件をまとめています。',
+    'wordpress' => '＜.Tsumugu＞ の WordPress 制作実績。オリジナルテーマを一から構築した案件、既存サイトの改修、プラグイン更新や不具合対応を含む保守運用まで掲載しています。',
+    'lp'        => '＜.Tsumugu＞ の LP 制作実績。スマートフォンでの見やすさ、フォームの入力しやすさまで考えたランディングページのコーディング事例をまとめています。',
+  ];
   $img = get_theme_file_uri('/assets/img');
 
   $title = wp_get_document_title();
@@ -93,6 +133,23 @@ add_action('wp_head', function () {
   } elseif (is_post_type_archive('works')) {
     $url = get_post_type_archive_link('works');
     $desc = '＜.Tsumugu＞ の制作実績一覧。WordPress オリジナルテーマ構築・LP コーディングなど、実装のポイントやコードの一部も紹介しています。';
+  } elseif (is_tax('works_cat')) {
+    // カテゴリページがトップと同じ説明文・同じ og:url のままだと、
+    // 検索結果にもSNSのカードにもトップと同じものが出てしまう
+    $term = get_queried_object();
+    $term_link = get_term_link($term);
+    if (!is_wp_error($term_link)) {
+      $url = $term_link;
+    }
+    $term_desc = trim(wp_strip_all_tags((string) term_description($term)));
+    if ($term_desc !== '') {
+      // 管理画面でカテゴリに説明を入れたら、そちらを優先する
+      $desc = $term_desc;
+    } elseif (isset($works_cat_desc[$term->slug])) {
+      $desc = $works_cat_desc[$term->slug];
+    } else {
+      $desc = '＜.Tsumugu＞ の制作実績から「' . $term->name . '」の案件一覧。担当した範囲と実装のポイントをまとめています。';
+    }
   }
   $desc = wp_html_excerpt($desc, 120, '…');
 
