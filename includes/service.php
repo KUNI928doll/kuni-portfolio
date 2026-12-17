@@ -100,6 +100,12 @@ $service_more = [
         <?php endforeach; ?>
       </div>
     </div>
+    <?php /* 金額は出さない方針（2026-12-17 本人）。頼む前に知りたい
+             「いくらかかるか分からない」の不安だけ、先に外しておく */ ?>
+    <div class="p-topService__estimate js-reveal">
+      <p class="p-topService__estimateTitle">お見積もりは無料です</p>
+      <p class="p-topService__estimateText">ページ数・デザインの有無・ご希望の納期をお知らせいただければ、2営業日以内に概算をお出しします。<br>「このページだけ」「この作業だけ」という小さなご依頼も承っています。</p>
+    </div>
     <?php get_template_part('includes/parts/cta', null, [
       'label' => ['この中にない作業も、', 'まずは相談する'],
       'note'  => '小さな修正からサイト1本まで、今週から着手できます',

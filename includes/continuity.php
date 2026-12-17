@@ -78,5 +78,13 @@ $continuity_maintenance = [
         <?php endforeach; ?>
       </ul>
     </div>
+
+    <?php /* 金額は出さない方針（2026-12-17 本人）。
+             「小さなことでもご相談ください」だけだと相手が動けないので、
+             毎月の枠を決めておく形があることだけ先に伝える */ ?>
+    <div class="p-topContinuity__monthly js-reveal">
+      <p class="p-topContinuity__monthlyTitle">毎月の枠を決めておく形もあります</p>
+      <p class="p-topContinuity__monthlyText">そのつどお見積もりを出さずに、決めた枠のなかで優先して進める形です。制作会社様向けと、事業会社様向けで中身が違うので、ご相談のときにお話しします。</p>
+    </div>
   </div>
 </section>

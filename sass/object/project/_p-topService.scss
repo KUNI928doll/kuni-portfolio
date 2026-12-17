@@ -422,3 +422,40 @@
 .p-topService__subheading.is-shown::after {
   clip-path: inset(-50% 0 -50% 0);
 }
+
+// お見積もりの案内（金額は出さず、頼む前の不安だけ外す）
+.p-topService__estimate {
+  margin-top: rem(56);
+  margin-inline: auto;
+  max-width: rem(640);
+  padding: rem(28) rem(24);
+  text-align: center;
+  background: $color-cream;
+  border-radius: rem(12);
+
+  @include mq(md) {
+    margin-top: rem(72);
+    padding: rem(32) rem(40);
+  }
+}
+
+.p-topService__estimateTitle {
+  font-family: $ff-serif;
+  font-size: rem(17);
+  line-height: 1.6;
+
+  @include mq(md) {
+    font-size: rem(19);
+  }
+}
+
+.p-topService__estimateText {
+  margin-top: rem(14);
+  font-size: rem(14);
+  line-height: 1.9;
+  text-align: left;
+
+  @include mq(md) {
+    text-align: center;
+  }
+}

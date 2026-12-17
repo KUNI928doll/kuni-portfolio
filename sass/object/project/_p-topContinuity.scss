@@ -252,3 +252,41 @@
     font-size: rem(15);
   }
 }
+
+// 月額の形があることだけ伝える（金額は出さない）
+.p-topContinuity__monthly {
+  margin-top: rem(40);
+  margin-inline: auto;
+  max-width: rem(640);
+  padding: rem(28) rem(24);
+  text-align: center;
+  background: $color-white;
+  border: 1px dashed $color-line;
+  border-radius: rem(12);
+
+  @include mq(md) {
+    margin-top: rem(56);
+    padding: rem(32) rem(40);
+  }
+}
+
+.p-topContinuity__monthlyTitle {
+  font-family: $ff-serif;
+  font-size: rem(17);
+  line-height: 1.6;
+
+  @include mq(md) {
+    font-size: rem(19);
+  }
+}
+
+.p-topContinuity__monthlyText {
+  margin-top: rem(14);
+  font-size: rem(14);
+  line-height: 1.9;
+  text-align: left;
+
+  @include mq(md) {
+    text-align: center;
+  }
+}

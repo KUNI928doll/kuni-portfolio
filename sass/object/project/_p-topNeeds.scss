@@ -1,0 +1,103 @@
+@use 'global' as *;
+
+// こんなときに（相手の困りごとを入口にする）
+// 実績のあと・強みの前に置く。カードは「お客様の声」と同じ白地のふせん風にして、
+// 相手の言葉であることを見た目でも分かるようにする。
+.p-topNeeds {
+  padding-block: rem(80);
+
+  @include mq(md) {
+    padding-block: rem(104);
+  }
+}
+
+.p-topNeeds__lead {
+  margin-top: rem(32);
+  text-align: center;
+  font-size: rem(15);
+  line-height: 1.9;
+
+  @include mq(md) {
+    margin-top: rem(40);
+    font-size: rem(16);
+  }
+}
+
+.p-topNeeds__list {
+  margin-top: rem(32);
+  display: grid;
+  gap: rem(20);
+
+  @include mq(md) {
+    margin-top: rem(48);
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(28);
+  }
+}
+
+.p-topNeeds__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: rem(28) rem(24) rem(24);
+  background: $color-white;
+  border: 1px solid $color-shadow;
+  border-radius: rem(12);
+  box-shadow: rem(4) rem(6) rem(16) rgba($color-text, 0.06);
+}
+
+// 相手の言葉。かぎかっこを含めて 1 かたまりで読ませる
+.p-topNeeds__voice {
+  font-family: $ff-serif;
+  font-size: rem(16);
+  line-height: 1.8;
+  color: $color-green-dark;
+
+  @include mq(md) {
+    font-size: rem(17);
+  }
+}
+
+.p-topNeeds__text {
+  flex-grow: 1;
+  margin-top: rem(16);
+  padding-top: rem(16);
+  font-size: rem(14);
+  line-height: 1.9;
+  border-top: 1px dashed $color-shadow;
+}
+
+// 答えになるセクションへの入口
+.p-topNeeds__link {
+  margin-top: rem(20);
+  align-self: flex-start;
+  position: relative;
+  padding-right: rem(22);
+  font-size: rem(14);
+  line-height: 1.5;
+  color: $color-green-dark;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.3s ease;
+
+  // 右向きの小さな矢印
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: rem(4);
+    width: rem(6);
+    height: rem(6);
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    translate: 0 -50%;
+    rotate: 45deg;
+  }
+
+  @include hover {
+    opacity: 0.6;
+  }
+  &:focus-visible {
+    outline: 2px solid $color-gray;
+    outline-offset: rem(4);
+  }
+}

@@ -3,6 +3,7 @@
   <?php get_template_part('includes/fv'); ?>
   <?php get_template_part('includes/numbers'); ?>
   <?php get_template_part('includes/works'); ?>
+  <?php get_template_part('includes/needs'); ?>
   <?php get_template_part('includes/strength'); ?>
   <?php get_template_part('includes/service'); ?>
   <?php get_template_part('includes/continuity'); ?>
