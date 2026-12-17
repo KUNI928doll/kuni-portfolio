@@ -8,6 +8,8 @@ $steps = [
     'list'  => [],
     'close' => '',
     'shot'  => 'flow-shot-01.png',
+    'shotW' => 644,
+    'shotH' => 488,
     'alt'   => 'オンラインでヒアリングを行う様子',
   ],
   [
@@ -17,6 +19,8 @@ $steps = [
     'list'  => ['PC / SPデザインの有無', 'ページ構成・見出し階層', '実装範囲・優先順位', '納期・進行スケジュール'],
     'close' => '認識のズレを防ぎ、スムーズな進行を目指します。',
     'shot'  => 'flow-check-before.png',
+    'shotW' => 986,
+    'shotH' => 501,
     'alt'   => '実際に使っているコーディング前・事前準備チェックリスト',
   ],
   [
@@ -26,6 +30,8 @@ $steps = [
     'list'  => [],
     'close' => '',
     'shot'  => 'flow-code-scss.png',
+    'shotW' => 886,
+    'shotH' => 760,
     'alt'   => '変数を一元管理した SCSS の実装画面',
   ],
   [
@@ -35,6 +41,8 @@ $steps = [
     'list'  => ['レスポンシブ表示', '表示崩れ・リンク・動作確認', '構造や設定漏れの確認'],
     'close' => '安心して公開できる状態に整えます。',
     'shot'  => 'flow-check-delivery.png',
+    'shotW' => 1108,
+    'shotH' => 529,
     'alt'   => '実際に使っている納品前チェックシート',
   ],
   [
@@ -94,7 +102,7 @@ $revealDelay = 0;
               <?php endif; ?>
               <picture>
                 <source srcset="<?php echo $img; ?>/<?php echo str_replace('.png', '.webp', $step['shot']); ?>" type="image/webp">
-                <img src="<?php echo $img; ?>/<?php echo $step['shot']; ?>" alt="<?php echo $step['alt']; ?>" loading="lazy">
+                <img src="<?php echo $img; ?>/<?php echo $step['shot']; ?>" alt="<?php echo $step['alt']; ?>" width="<?php echo (int) $step['shotW']; ?>" height="<?php echo (int) $step['shotH']; ?>" loading="lazy" decoding="async">
               </picture>
               <?php if ($is_check) : ?>
                 </a>
@@ -104,7 +112,9 @@ $revealDelay = 0;
           <?php endif; ?>
           <?php if ($step['num'] !== '5') : ?>
             <span class="p-topFlow__connector" aria-hidden="true">
-              <img src="<?php echo $img; ?>/flow-connector-0<?php echo $step['num']; ?>.svg" alt="">
+              <?php /* SVG は 1 本 60KB あり、PC でしか出ないのに 4 本で 240KB 読んでいた。
+                       表示幅が 140px 固定の装飾なので、2 倍の大きさの WebP に置き換えている */ ?>
+              <img src="<?php echo $img; ?>/flow-connector-0<?php echo $step['num']; ?>.webp" alt="" width="288" height="258" loading="lazy" decoding="async">
             </span>
           <?php endif; ?>
         </li>

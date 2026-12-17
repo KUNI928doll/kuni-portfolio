@@ -1,16 +1,1 @@
-<svg width="1366" height="295" viewBox="0 0 1366 295" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g filter="url(#filter0_g_56_653)">
-<path d="M-10.1892 293.212C15.9956 292.779 75.6662 289.703 122.752 270.891C161.715 255.324 229.515 223.304 273.143 204.95C332.919 179.801 345.967 178.05 364 174.254C383 170.254 427.975 170.822 448.86 179.965C469.746 189.108 490.007 211.37 523.519 240.105C559.027 270.55 594.008 270.348 609.006 271.031C633.374 272.139 654.268 269.011 692.739 256.531C725.524 245.896 784.255 223.611 842.052 198.363C899.849 173.116 954.681 144.837 992.291 127.769C1047.39 102.767 1081.29 98.9543 1109.13 96.5364C1138.67 93.9712 1157.4 98.2559 1163.22 103.507C1168.92 108.651 1171.89 115.434 1172.88 123.192C1175.21 141.599 1167.18 155.268 1155.47 167.012C1150.12 172.373 1141 177.254 1133.11 174.743C1125.22 172.231 1124.17 161.834 1124.5 154.578C1125.22 138.643 1134.5 116.254 1182.5 86.7539C1205.24 72.7788 1242.66 55.7021 1274.84 39.4633C1307.02 23.2245 1327.23 15.2162 1341.43 10.222C1348.5 7.73487 1363.2 3.49033 1371.01 1.7002" stroke="#7D7A7A" stroke-width="2" stroke-linecap="round"/>
-</g>
-<defs>
-<filter id="filter0_g_56_653" x="-11.8892" y="-4.88162e-05" width="1384.6" height="294.912" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feTurbulence type="fractalNoise" baseFrequency="0.66666668653488159 0.66666668653488159" numOctaves="3" seed="7877" />
-<feDisplacementMap in="shape" scale="1.3999999761581421" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
-<feMerge result="effect1_texture_56_653">
-<feMergeNode in="displacedImage"/>
-</feMerge>
-</filter>
-</defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1366" height="295" fill="none"><g filter="url(#a)"><path stroke="#7D7A7A" stroke-linecap="round" stroke-width="2" d="M-10.19 293.21c26.19-.43 85.86-3.5 132.94-22.32 38.97-15.57 106.76-47.59 150.4-65.94 59.77-25.15 72.82-26.9 90.85-30.7 19-4 63.98-3.43 84.86 5.72s41.15 31.4 74.66 60.13c35.5 30.45 70.49 30.25 85.49 30.93 24.36 1.1 45.26-2.02 83.73-14.5 32.78-10.63 91.51-32.92 149.31-58.17 57.8-25.24 112.63-53.52 150.24-70.6 55.1-25 89-28.8 116.84-31.22 29.54-2.57 48.27 1.72 54.09 6.97 5.7 5.14 8.67 11.92 9.66 19.68 2.33 18.4-5.7 32.08-17.41 43.82-5.35 5.36-14.47 10.24-22.36 7.73s-8.94-12.9-8.61-20.16c.72-15.94 10-38.33 58-67.83 22.74-13.97 60.16-31.05 92.34-47.29s52.39-24.24 66.59-29.24a361 361 0 0 1 29.58-8.52"/></g><defs><filter id="a" width="1384.6" height="294.91" x="-11.89" y="0" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feTurbulence baseFrequency="0.66666668653488159 0.66666668653488159" numOctaves="3" seed="7877" type="fractalNoise"/><feDisplacementMap width="100%" height="100%" in="shape" result="displacedImage" scale="1.4" xChannelSelector="R" yChannelSelector="G"/><feMerge result="effect1_texture_56_653"><feMergeNode in="displacedImage"/></feMerge></filter></defs></svg>

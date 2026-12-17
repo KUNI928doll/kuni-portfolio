@@ -23,7 +23,9 @@ $revealDelay = 0;
             <a class="p-topWorks__link<?php echo $work_video ? ' js-hoverVideoCard' : ''; ?>" href="<?php the_permalink(); ?>">
               <figure class="p-topWorks__img<?php echo $work_video ? ' p-topWorks__img--video' : ''; ?>" style="view-transition-name: work-<?php the_ID(); ?>;">
                 <?php if (has_post_thumbnail()) : ?>
-                  <?php the_post_thumbnail('large'); ?>
+                  <?php /* 表示幅は PC で約 240px、SP でほぼ全幅。sizes を書かないと
+           WordPress の既定（1024px）のまま一番大きい画像が選ばれる */ ?>
+        <?php the_post_thumbnail('large', ['sizes' => '(min-width: 768px) 18vw, 90vw']); ?>
                 <?php endif; ?>
                 <?php if ($work_video) : ?>
                   <video class="p-topWorks__video js-hoverVideo" src="<?php echo esc_url($work_video); ?>" muted loop playsinline preload="none" aria-hidden="true"></video>

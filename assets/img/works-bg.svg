@@ -1,3 +1,1 @@
-<svg width="1366" height="916" viewBox="0 0 1366 916" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M-6 915.5V51.5188C238.089 -40.8812 552.87 13.0188 679.75 51.5188C972.256 -32.4812 1260.46 16.5188 1368 51.5188V915.5H-6Z" fill="#FDFAEC" stroke="black"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1366" height="916" fill="none"><path fill="#FDFAEC" stroke="#000" d="M-6 915.5V51.52c244.09-92.4 558.87-38.5 685.75 0 292.5-84 580.71-35 688.25 0V915.5z"/></svg>

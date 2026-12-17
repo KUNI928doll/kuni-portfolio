@@ -1,14 +1,1 @@
-<svg width="697" height="398" viewBox="0 0 697 398" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 0.5H477" stroke="#B5B2B2"/>
-<path d="M0 108.5H477" stroke="#B5B2B2"/>
-<path d="M0 217H573" stroke="#B5B2B2"/>
-<path d="M0 325H697" stroke="#B5B2B2"/>
-<path d="M0 36.5H477" stroke="#B5B2B2"/>
-<path d="M0 145H551" stroke="#B5B2B2"/>
-<path d="M0 253H577" stroke="#B5B2B2"/>
-<path d="M0 361H697" stroke="#B5B2B2"/>
-<path d="M0 72.5H477" stroke="#B5B2B2"/>
-<path d="M0 181H570" stroke="#B5B2B2"/>
-<path d="M0 289H697" stroke="#B5B2B2"/>
-<path d="M0 397H697" stroke="#B5B2B2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="697" height="398" fill="none"><path stroke="#B5B2B2" d="M0 .5h477M0 108.5h477M0 217h573M0 325h697M0 36.5h477M0 145h551M0 253h577M0 361h697M0 72.5h477M0 181h570M0 289h697M0 397h697"/></svg>

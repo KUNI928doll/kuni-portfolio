@@ -1,3 +1,1 @@
-<svg width="1366" height="816" viewBox="0 0 1366 816" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 20.3033C0 20.3033 88 4.00123 256 0.119729C350.242 -2.05766 691.548 26.1056 970 32.3354C1187.93 37.2111 1366 20.3033 1366 20.3033V816H0V20.3033Z" fill="#E5EFEB"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1366" height="816" fill="none" preserveAspectRatio="none"><path fill="#E5EFEB" d="M0 20.3S88 4 256 .12c94.24-2.18 435.55 25.99 714 32.22 217.93 4.87 396-12.04 396-12.04V816H0z"/></svg>

@@ -47,14 +47,14 @@ if (defined('WPCF7_VERSION')) {
         <li>
           <a class="p-topContact__snsLink" href="https://x.com/KUNI_webdesign" target="_blank" rel="noopener noreferrer" aria-label="X（旧 Twitter）">
             <span class="p-topContact__snsIcon p-topContact__snsIcon--x">
-              <img src="<?php echo $img; ?>/icon-x.png" alt="" loading="lazy">
+              <img src="<?php echo $img; ?>/icon-x.png" alt="" width="78" height="80" loading="lazy">
             </span>
           </a>
         </li>
         <li>
           <a class="p-topContact__snsLink" href="https://www.instagram.com/pon8doll/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <span class="p-topContact__snsIcon">
-              <img src="<?php echo $img; ?>/icon-instagram.png" alt="" loading="lazy">
+              <img src="<?php echo $img; ?>/icon-instagram.png" alt="" width="90" height="90" loading="lazy">
             </span>
           </a>
         </li>
