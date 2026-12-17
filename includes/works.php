@@ -64,7 +64,10 @@ $revealDelay = 0;
     <div class="p-topWorks__ongoing js-reveal">
       <p class="p-topWorks__ongoingLabel">ただいま制作中</p>
       <div class="p-topWorks__ongoingBody">
-        <p class="p-topWorks__ongoingTitle">カフェのHP ほか1件</p>
+        <?php /* 制作中の案件が増えたら、ここの数も直す。
+                 いまは カフェ・不動産会社・カメラマン の3件（2026-12-17 時点）。
+                 実績一覧の「制作中」タグが付いた件数と合わせる */ ?>
+        <p class="p-topWorks__ongoingTitle">カフェのHP ほか2件</p>
         <p class="p-topWorks__ongoingText">公開後に詳しく掲載します</p>
       </div>
     </div>
