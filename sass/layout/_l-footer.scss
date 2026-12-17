@@ -28,17 +28,13 @@
 
 .l-footer__logo {
   position: relative; // 直前のセクション（position: relative）より前面に出す
-  // ロゴ画像（logo-mark.svg）は絵のまわりだけに切ってあり、上下の透明余白を持たない。
-  // margin-top は絵の位置を、height はページ下端までの余白を、
-  // どちらも以前（logo.png）と同じ見た目になる数字に取り直したもの。
-  margin-top: rem(-18);
+  margin-top: rem(-40);
   width: rem(150);
-  height: rem(103);
 
   @include mq(md) {
-    margin-top: rem(-130);
-    width: rem(270); // カンプの線画の見た目幅に合わせる
-    height: rem(158);
+    margin-top: rem(-170); // ロゴ画像の上の透明余白を相殺してカンプの位置に合わせる
+    width: rem(270); // カンプの線画の見た目幅（約 230px）に合わせる
+    height: rem(198); // 画像下側の透明余白を切り詰め、ページ下端までの余白をカンプに合わせる
     overflow: clip;
   }
 }
