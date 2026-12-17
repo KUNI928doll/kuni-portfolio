@@ -1932,6 +1932,7 @@ body.is-loaded .p-fv__pencil {
   font-family: "Inter", sans-serif;
   font-size: 2.5rem;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 @media (min-width: 768px) {
   .p-topNumbers__num {

@@ -298,6 +298,48 @@ Tsumugu LP — main
     });
   };
 
+  /*-------------------------------------------------------------------
+  実績の数字を 0 から数え上げる（画面に入ったとき 1 回だけ）
+  数字は信頼の材料なので、目を留めてもらうために動かす。
+  HTML には最初から数字を書いてあるので、JS が動かなくても読める。
+  --------------------------------------------------------------------*/
+  const initCountUp = () => {
+    const nums = [...document.querySelectorAll('.js-countUp')];
+    if (!nums.length) return;
+    // 動きを減らす設定の人には、書いてある数字をそのまま見せる
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    const run = (el) => {
+      const goal = parseInt(el.dataset.count, 10);
+      if (!Number.isFinite(goal) || goal <= 0) return;
+      // 桁が増えるたびに幅が変わって揺れるので、先に最大の桁ぶんの幅を取っておく
+      el.style.display = 'inline-block';
+      el.style.minWidth = String(goal).length + 'ch';
+      el.style.textAlign = 'center';
+
+      const duration = 1200;
+      const begin = performance.now();
+      const step = (now) => {
+        const p = Math.min((now - begin) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3); // 最後はゆっくり止める
+        el.textContent = String(Math.round(goal * eased));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      el.textContent = '0';
+      requestAnimationFrame(step);
+    };
+
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        run(entry.target);
+        obs.unobserve(entry.target); // 1 回だけ
+      });
+    }, { threshold: 0.5 });
+    nums.forEach((el) => io.observe(el));
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     splitDots();
     initReveal();
@@ -308,6 +350,7 @@ Tsumugu LP — main
     initTotop();
     initVoiceSlider();
     initWorksFilter();
+    initCountUp();
   });
   if (skipLoading) {
     // ローディングを出さないときは画像の読み込み完了（load）を待たずに本編を開始

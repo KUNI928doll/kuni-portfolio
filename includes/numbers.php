@@ -22,7 +22,7 @@ $promises = [
       <?php foreach ($numbers as $i => $n) : ?>
         <li class="p-topNumbers__item js-reveal" data-reveal-delay="<?php echo $i * 100; ?>">
           <span class="p-topNumbers__label"><?php echo esc_html($n['label']); ?></span>
-          <span class="p-topNumbers__value"><span class="p-topNumbers__num"><?php echo esc_html($n['num']); ?></span><span class="p-topNumbers__unit"><?php echo esc_html($n['unit']); ?></span></span>
+          <span class="p-topNumbers__value"><span class="p-topNumbers__num js-countUp" data-count="<?php echo esc_attr($n['num']); ?>"><?php echo esc_html($n['num']); ?></span><span class="p-topNumbers__unit"><?php echo esc_html($n['unit']); ?></span></span>
           <?php if (!empty($n['note'])) : ?>
             <span class="p-topNumbers__note"><?php echo esc_html($n['note']); ?></span>
           <?php endif; ?>
