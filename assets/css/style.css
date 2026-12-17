@@ -2363,8 +2363,7 @@ body.is-loaded .p-fv__pencil {
   .p-topStrength__list {
     margin-top: 3.75rem;
     display: grid;
-    grid-template-columns: 27.5rem 27.5rem;
-    justify-content: center;
+    grid-template-columns: 1fr 1fr;
     column-gap: 4rem;
     row-gap: 4rem;
   }

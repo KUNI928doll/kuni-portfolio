@@ -12,8 +12,9 @@
   @include mq(md) {
     margin-top: rem(60);
     display: grid;
-    grid-template-columns: rem(440) rem(440);
-    justify-content: center;
+    // 440px 固定 + 中央寄せにすると、コンテナ幅 1016px との差 72px が左右に散って
+    // カードの左端が見出しより 36px 内側にずれる。他のセクションと同じく幅いっぱいに置く
+    grid-template-columns: 1fr 1fr;
     column-gap: rem(64);
     row-gap: rem(64);
   }
