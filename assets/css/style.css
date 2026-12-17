@@ -3064,7 +3064,7 @@ body.is-loaded .p-fv__pencil {
   grid-auto-flow: column;
   grid-auto-columns: 86%;
   gap: 1rem;
-  padding-bottom: 0.5rem;
+  padding-bottom: 1rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -3086,6 +3086,7 @@ body.is-loaded .p-fv__pencil {
 }
 
 .p-topVoice__card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 1.75rem 1.5rem 1.5rem;
@@ -3095,13 +3096,47 @@ body.is-loaded .p-fv__pencil {
   border-radius: 0.75rem;
   box-shadow: 0.25rem 0.375rem 1rem rgba(48, 48, 48, 0.06);
 }
+.p-topVoice__card::after {
+  content: "";
+  position: absolute;
+  bottom: -0.5rem;
+  left: 2.25rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  background: #ffffff;
+  border-right: 1px solid #f0edeb;
+  border-bottom: 1px solid #f0edeb;
+  border-bottom-right-radius: 0.125rem;
+  rotate: 45deg;
+}
+.p-topVoice__card::before {
+  content: "";
+  position: absolute;
+  bottom: -0.0625rem;
+  left: 2.125rem;
+  z-index: 1;
+  width: 1.1875rem;
+  height: 0.125rem;
+  background: #ffffff;
+}
 
 .p-topVoice__num {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: "Inter", sans-serif;
   font-size: 0.9375rem;
   line-height: 1;
   letter-spacing: 0.08em;
   color: #7d7a7a;
+}
+.p-topVoice__num::before {
+  content: "“";
+  font-family: "Kiwi Maru", serif;
+  font-size: 2.75rem;
+  line-height: 0;
+  color: rgba(79, 125, 107, 0.55);
+  translate: 0 0.75rem;
 }
 
 .p-topVoice__text {

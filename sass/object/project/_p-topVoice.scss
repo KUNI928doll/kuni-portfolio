@@ -21,7 +21,7 @@
   grid-auto-flow: column;
   grid-auto-columns: 86%;
   gap: rem(16);
-  padding-bottom: rem(8); // カードの影が見切れないように
+  padding-bottom: rem(16); // カードの影と、吹き出しのしっぽが見切れないように
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -42,6 +42,7 @@
   }
 }
 .p-topVoice__card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: rem(28) rem(24) rem(24);
@@ -50,13 +51,53 @@
   border: 1px solid $color-shadow;
   border-radius: rem(12);
   box-shadow: rem(4) rem(6) rem(16) rgba($color-text, 0.06);
+
+  // 吹き出しのしっぽ。正方形を 45 度まわして、右下の 2 辺だけを見せる
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: rem(-8);
+    left: rem(36);
+    width: rem(15);
+    height: rem(15);
+    background: $color-white;
+    border-right: 1px solid $color-shadow;
+    border-bottom: 1px solid $color-shadow;
+    border-bottom-right-radius: rem(2);
+    rotate: 45deg;
+  }
+
+  // しっぽの付け根に残るカードの下線を、白い帯で隠す
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: rem(-1);
+    left: rem(34);
+    z-index: 1;
+    width: rem(19);
+    height: rem(2);
+    background: $color-white;
+  }
 }
 .p-topVoice__num {
+  display: flex;
+  align-items: center;
+  gap: rem(8);
   font-family: $ff-en;
   font-size: rem(15);
   line-height: 1;
   letter-spacing: 0.08em;
   color: $color-gray;
+
+  // 手書き風の引用符。カードが「声」であることを、絵を足さずに示す
+  &::before {
+    content: '\201C';
+    font-family: $ff-serif;
+    font-size: rem(44);
+    line-height: 0;
+    color: rgba($color-green-dark, 0.55);
+    translate: 0 rem(12);
+  }
 }
 .p-topVoice__text {
   flex-grow: 1;
