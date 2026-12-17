@@ -62,6 +62,83 @@
     font-size: rem(15);
   }
 }
+
+// フォーム以外の連絡先（Chatwork・LINE）
+.p-topContact__channels {
+  margin-top: rem(16);
+  display: grid;
+  gap: rem(12);
+  justify-content: center;
+
+  @include mq(md) {
+    grid-auto-flow: column;
+    gap: rem(32);
+  }
+}
+
+.p-topContact__channel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(2);
+}
+
+.p-topContact__channelName {
+  font-size: rem(14);
+  line-height: 1.6;
+
+  @include mq(md) {
+    font-size: rem(15);
+  }
+}
+
+// LINE は友だち追加に飛ばすのでリンクにする
+.p-topContact__channelLink {
+  position: relative;
+  padding-right: rem(18);
+  font-size: rem(14);
+  line-height: 1.6;
+  color: $color-green-dark;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.3s ease;
+
+  // 外部に出ることが分かる小さな矢印
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: rem(2);
+    width: rem(6);
+    height: rem(6);
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    translate: 0 -50%;
+    rotate: 45deg;
+  }
+
+  @include hover {
+    opacity: 0.6;
+  }
+  &:focus-visible {
+    outline: 2px solid $color-gray;
+    outline-offset: rem(4);
+  }
+
+  @include mq(md) {
+    font-size: rem(15);
+  }
+}
+
+.p-topContact__channelId {
+  font-size: rem(12);
+  line-height: 1.6;
+  color: $color-gray;
+
+  @include mq(md) {
+    font-size: rem(13);
+  }
+}
+
 // フォーム本体（CF7）の設置枠
 .p-topContact__form {
   margin-top: rem(48);

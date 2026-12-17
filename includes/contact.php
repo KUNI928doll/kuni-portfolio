@@ -30,7 +30,17 @@ if (defined('WPCF7_VERSION')) {
         <span class="p-topContact__ja">お問い合わせ</span>
       </h2>
       <p class="p-topContact__lead js-reveal" data-reveal-delay="120"><strong class="p-topContact__leadStrong">まずはメッセージで、お気軽にご相談ください。</strong><br>「この作業も頼める？」のひとことだけでも大丈夫です。<br>お役に立てるところを具体的にお返事します。<br>内容を拝見し、<strong class="p-topContact__leadStrong">2営業日以内</strong>にご連絡いたします。</p>
-      <p class="p-topContact__chatwork js-reveal" data-reveal-delay="160">Chatworkからもご連絡いただけます<br>（ID：5fet3udrzm6e）</p>
+      <p class="p-topContact__chatwork js-reveal" data-reveal-delay="160">フォーム以外でも、使い慣れたほうでご連絡いただけます。</p>
+      <ul class="p-topContact__channels js-reveal" data-reveal-delay="180">
+        <li class="p-topContact__channel">
+          <span class="p-topContact__channelName">Chatwork</span>
+          <span class="p-topContact__channelId">ID：5fet3udrzm6e</span>
+        </li>
+        <li class="p-topContact__channel">
+          <a class="p-topContact__channelLink" href="https://line.me/R/ti/p/%40646uimvg" target="_blank" rel="noopener noreferrer">LINEで相談する</a>
+          <span class="p-topContact__channelId">ID：@646uimvg</span>
+        </li>
+      </ul>
 
       <div class="p-topContact__form js-reveal" data-reveal-delay="200">
         <?php if ($cf7_form_id) : ?>

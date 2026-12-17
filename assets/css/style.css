@@ -4005,6 +4005,83 @@ body.is-loaded .p-fv__pencil {
   }
 }
 
+.p-topContact__channels {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .p-topContact__channels {
+    grid-auto-flow: column;
+    gap: 2rem;
+  }
+}
+
+.p-topContact__channel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.p-topContact__channelName {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+@media (min-width: 768px) {
+  .p-topContact__channelName {
+    font-size: 0.9375rem;
+  }
+}
+
+.p-topContact__channelLink {
+  position: relative;
+  padding-right: 1.125rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #4f7d6b;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.3s ease;
+}
+.p-topContact__channelLink::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.125rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  translate: 0 -50%;
+  rotate: 45deg;
+}
+@media (any-hover: hover) {
+  .p-topContact__channelLink:hover {
+    opacity: 0.6;
+  }
+}
+.p-topContact__channelLink:focus-visible {
+  outline: 2px solid #7d7a7a;
+  outline-offset: 0.25rem;
+}
+@media (min-width: 768px) {
+  .p-topContact__channelLink {
+    font-size: 0.9375rem;
+  }
+}
+
+.p-topContact__channelId {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #7d7a7a;
+}
+@media (min-width: 768px) {
+  .p-topContact__channelId {
+    font-size: 0.8125rem;
+  }
+}
+
 .p-topContact__form {
   margin-top: 3rem;
 }
