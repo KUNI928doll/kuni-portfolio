@@ -41,6 +41,10 @@
 .c-sectionTitle__ja {
   font-family: $ff-serif;
   font-size: rem(32);
+  // 日本語は画数が多く、400 だと本文と差がつかない（unslop references/cjk.md）。
+  // ただし Kiwi Maru（$ff-serif）は 500 までしか無い。700 を指定すると
+  // ブラウザが偽の太字を描いて輪郭が荒れるため、上限の 500 に置く
+  font-weight: $fw-medium;
 
   @include mq(under-md) {
     font-size: rem(26);

@@ -8,7 +8,7 @@
   <script>try{if(sessionStorage.getItem('tsumugu-loaded')){document.documentElement.classList.add('is-loadingSkip');}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Kiwi+Maru:wght@400;500&family=Noto+Sans+JP:wght@400;500&family=Sacramento&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Kiwi+Maru:wght@400;500&family=Noto+Sans+JP:wght@400..700&family=Sacramento&display=swap" rel="stylesheet">
   <?php wp_head(); ?>
 </head>
 

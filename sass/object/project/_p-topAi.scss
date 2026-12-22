@@ -57,6 +57,7 @@
   margin-top: rem(16);
   font-family: $ff-serif;
   font-size: rem(18);
+  font-weight: $fw-medium; // Kiwi Maru は 500 までしか無い
   line-height: 1.5;
 }
 .p-topAi__text {

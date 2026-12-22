@@ -1,7 +1,10 @@
 // フォントファミリー（すべて Google Fonts）
 $ff-sans: 'Noto Sans JP', sans-serif; // 本文
 $ff-serif: 'Kiwi Maru', serif; // 和文見出し・キャッチ（丸ゴシック系）
-$ff-en: 'Inter', sans-serif; // 欧文ラベル・ナビ
+// Inter に日本語のグリフが無いため、2 番目に $ff-sans を置く。
+// 置かないと「強み」のカード見出しなど日本語混じりの箇所が、
+// 見る人の端末のフォント（Mac はヒラギノ・Windows は游ゴシック）になる（2026-12-22）
+$ff-en: 'Inter', 'Noto Sans JP', sans-serif; // 欧文ラベル・ナビ
 $ff-script: 'Sacramento', cursive; // 手書き風スクリプト（ロゴ・装飾数字）
 $ff-base: $ff-sans;
 

@@ -599,7 +599,7 @@ body.is-loaded .js-afterTyping {
 }
 
 .l-lowerFv__en {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -881,7 +881,7 @@ body.is-loaded .js-afterTyping {
 .c-form__any {
   display: inline-block;
   padding: 0.125rem 0.5rem;
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 0.6875rem;
   line-height: 1.4;
   letter-spacing: 0.04em;
@@ -991,7 +991,7 @@ body.is-loaded .js-afterTyping {
   justify-content: center;
   min-width: 15rem;
   padding: 1.125rem 3rem;
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 1.25rem;
   line-height: 1;
   color: #303030;
@@ -1121,6 +1121,7 @@ body.is-loaded .js-afterTyping {
 .c-sectionTitle__ja {
   font-family: "Kiwi Maru", serif;
   font-size: 2rem;
+  font-weight: 500;
 }
 @media (max-width: 767.98px) {
   .c-sectionTitle__ja {
@@ -1129,7 +1130,7 @@ body.is-loaded .js-afterTyping {
 }
 
 .c-sectionTitle__en {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 1.5rem;
 }
 @media (max-width: 767.98px) {
@@ -1512,7 +1513,7 @@ body.is-loaded .p-nav__item:nth-child(8) {
   justify-content: center;
   width: 8.125rem;
   padding-block: 0.75rem;
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 1.5rem;
   line-height: 1;
   background: #ffffff;
@@ -1929,7 +1930,7 @@ body.is-loaded .p-fv__pencil {
 }
 
 .p-topNumbers__num {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 2.5rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -2025,7 +2026,7 @@ body.is-loaded .p-fv__pencil {
 }
 
 .p-topWorks__headingEn {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 1.5rem;
   white-space: nowrap;
 }
@@ -2114,6 +2115,7 @@ body.is-loaded .p-fv__pencil {
   margin-top: 0.625rem;
   font-family: "Kiwi Maru", serif;
   font-size: 1rem;
+  font-weight: 500;
   line-height: 1.6;
 }
 
@@ -2428,7 +2430,7 @@ body.is-loaded .p-fv__pencil {
 }
 
 .p-topStrength__title {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 1.0625rem;
 }
 @media (min-width: 768px) {
@@ -2437,7 +2439,7 @@ body.is-loaded .p-fv__pencil {
   }
 }
 .p-topStrength__title {
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.3;
 }
 
@@ -2833,7 +2835,7 @@ body.is-loaded .p-fv__pencil {
   padding-bottom: 0.5rem;
   border-bottom: 0.0625rem solid #b5b2b2;
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.6;
 }
 @media (min-width: 768px) {
@@ -3045,7 +3047,7 @@ body.is-loaded .p-fv__pencil {
 }
 
 .p-topContinuity__when {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -3060,7 +3062,7 @@ body.is-loaded .p-fv__pencil {
 .p-topContinuity__stepTitle {
   margin-top: 0.25rem;
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.6;
 }
 @media (min-width: 768px) {
@@ -3305,7 +3307,7 @@ body.is-loaded .p-fv__pencil {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 0.9375rem;
   line-height: 1;
   letter-spacing: 0.08em;
@@ -3748,6 +3750,7 @@ body.is-loaded .p-fv__pencil {
   margin-top: 1rem;
   font-family: "Kiwi Maru", serif;
   font-size: 1.125rem;
+  font-weight: 500;
   line-height: 1.5;
 }
 
@@ -3968,7 +3971,7 @@ body.is-loaded .p-fv__pencil {
 }
 
 .p-topContact__heading {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
 }
 
 .p-topContact__en {
@@ -4110,7 +4113,7 @@ body.is-loaded .p-fv__pencil {
 }
 
 .p-topContact__btn {
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   line-height: 1;
 }
 
@@ -5107,7 +5110,7 @@ body.is-loaded .p-fv__pencil {
 
 .p-worksSingle__body .is-codeLabel {
   margin-top: 1.25rem;
-  font-family: "Inter", sans-serif;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 0.75rem;
   line-height: 1.5;
   letter-spacing: 0.04em;

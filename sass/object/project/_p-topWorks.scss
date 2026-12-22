@@ -120,6 +120,8 @@
   margin-top: rem(10);
   font-family: $ff-serif;
   font-size: rem(16);
+  // Kiwi Maru は 500 までしか無いので、本文と差をつけられる上限に置く
+  font-weight: $fw-medium;
   line-height: 1.6;
 }
 .p-topWorks__client {

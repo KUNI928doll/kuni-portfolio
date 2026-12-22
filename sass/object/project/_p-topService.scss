@@ -383,7 +383,7 @@
   padding-bottom: rem(8);
   border-bottom: rem(1) solid $color-line;
   font-size: rem(15);
-  font-weight: $fw-medium;
+  font-weight: $fw-bold;
   line-height: 1.6;
 
   @include mq(md) {
