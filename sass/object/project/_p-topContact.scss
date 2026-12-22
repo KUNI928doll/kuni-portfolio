@@ -179,12 +179,21 @@
     outline-offset: 2px;
   }
 }
+// 2 つのアイコンは同じ色・同じ大きさ（X は対角線で大きく見えるため光学的に 2px 小さく）
 .p-topContact__snsIcon {
   display: block;
-  width: rem(45);
+  width: rem(40);
+  color: $color-text;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: currentColor;
+  }
 }
 .p-topContact__snsIcon--x {
-  width: rem(39);
+  width: rem(36);
 }
 // 紙飛行機（糸の軌跡＝planeThread ＋ 機体＝planeBody）
 // フォームカードには被らないよう、見出し周りの上部を左から飛ばす（背面 z-index 0）

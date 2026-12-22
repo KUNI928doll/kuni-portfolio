@@ -20,8 +20,8 @@ body {
   text-size-adjust: 100%;
   font-weight: 400;
   color: #303030;
-  line-height: 2.25;
-  letter-spacing: 0.04em;
+  line-height: 1.9;
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: #ffffff;
@@ -4138,11 +4138,18 @@ body.is-loaded .p-fv__pencil {
 
 .p-topContact__snsIcon {
   display: block;
-  width: 2.8125rem;
+  width: 2.5rem;
+  color: #303030;
+}
+.p-topContact__snsIcon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
 }
 
 .p-topContact__snsIcon--x {
-  width: 2.4375rem;
+  width: 2.25rem;
 }
 
 .p-topContact__plane {
