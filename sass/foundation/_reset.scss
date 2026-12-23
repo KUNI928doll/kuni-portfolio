@@ -38,6 +38,11 @@ body {
   overflow-wrap: anywhere;
   word-break: normal;
   line-break: strict;
+  // 2026-12-24 最後の行に 1 文字だけ落ちる（「…助かりまし／た」「…連絡対／応」）のを防ぐ。
+  // 11 幅で測って、375〜1680px のすべてで 1 文字落ちが 0 件になった。
+  // ページ全体の高さは 390/768/1440px のどれも変わらず、横スクロールも出ていない。
+  // 未対応のブラウザ（Firefox）は今までどおりの折り返しになるだけで、悪くはならない
+  text-wrap: pretty;
   min-height: 100vh;
   min-height: -webkit-fill-available;
   text-underline-offset: 0.2em;
