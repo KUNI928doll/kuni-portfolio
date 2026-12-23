@@ -98,7 +98,8 @@
   padding-right: rem(18);
   font-size: rem(14);
   line-height: 1.6;
-  color: $color-green-dark;
+  // 緑地なので $color-green-dark（3.99）では基準に届かない（2026-12-24）
+  color: $color-green-darker;
   border-bottom: 1px solid currentColor;
   transition: opacity 0.3s ease;
 
@@ -132,7 +133,8 @@
 .p-topContact__channelId {
   font-size: rem(12);
   line-height: 1.6;
-  color: $color-gray;
+  // 緑地なので $color-gray（3.62）では基準に届かない（2026-12-24）
+  color: $color-gray-tinted;
 
   @include mq(md) {
     font-size: rem(13);

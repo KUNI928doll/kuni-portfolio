@@ -30,12 +30,14 @@
   margin-left: rem(8);
   font-size: rem(12);
   font-weight: normal;
-  color: $color-gray;
+  // クリーム地なので $color-gray は 4.34 で基準に届かない（2026-12-24）
+  color: $color-gray-tinted;
 }
 .p-worksHistory__lead {
   margin-top: rem(8);
   font-size: rem(13);
-  color: $color-gray;
+  // クリーム地なので $color-gray は 4.34 で基準に届かない（2026-12-24）
+  color: $color-gray-tinted;
   text-align: center;
 }
 

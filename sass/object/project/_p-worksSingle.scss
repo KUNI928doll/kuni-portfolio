@@ -68,7 +68,8 @@
   margin-top: rem(8);
   font-size: rem(14);
   line-height: 1.7;
-  color: $color-gray;
+  // クリーム地なので $color-gray は 4.34 で基準に届かない（2026-12-24）
+  color: $color-gray-tinted;
 
   @include mq(md) {
     font-size: rem(16);
@@ -117,7 +118,8 @@
   font-size: rem(12);
   line-height: 1.6;
   text-align: center;
-  color: $color-gray;
+  // クリーム地なので $color-gray は 4.34 で基準に届かない（2026-12-24）
+  color: $color-gray-tinted;
 
   @include mq(md) {
     font-size: rem(13);
@@ -222,7 +224,8 @@
     font-size: rem(16);
     font-weight: $fw-medium;
     line-height: 1.6;
-    color: $color-green-dark;
+    // 緑の帯の上なので $color-green-dark は 3.99 で基準に届かない（2026-12-24）
+    color: $color-green-darker;
     background: rgba($color-green, 0.7);
     border-left: rem(3) solid $color-green-dark;
     border-radius: 0 rem(4) rem(4) 0;

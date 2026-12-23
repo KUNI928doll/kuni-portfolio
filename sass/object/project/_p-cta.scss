@@ -52,7 +52,9 @@
   font-size: rem(13);
   line-height: 1.6;
   text-align: center;
-  color: $color-gray;
+  // 白地とクリーム地の両方で使う。クリーム地だと $color-gray は 4.34 で
+  // 基準に届かないため、濃いほうでそろえる（2026-12-24）
+  color: $color-gray-tinted;
 
   @include mq(md) {
     font-size: rem(14);

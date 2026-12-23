@@ -60,7 +60,8 @@
           $vt_style = ' style="view-transition-name: work-' . get_the_ID() . ';"';
           ?>
           <?php if (has_post_thumbnail()) : ?>
-            <figure class="p-worksSingle__img"<?php echo $vt_style; ?>><?php the_post_thumbnail('large'); ?></figure>
+            <?php // 2026-12-24 メディア側に alt が入っていないため alt="" で出ていた ?>
+            <figure class="p-worksSingle__img"<?php echo $vt_style; ?>><?php the_post_thumbnail('large', ['alt' => esc_attr(get_the_title() . 'の画面')]); ?></figure>
           <?php endif; ?>
           <?php if ($work_video) : ?>
             <figure class="p-worksSingle__img p-worksSingle__img--video"<?php echo has_post_thumbnail() ? '' : $vt_style; ?>>

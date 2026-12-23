@@ -55,7 +55,8 @@
   margin-top: rem(32);
   font-size: rem(14);
   line-height: 1.9;
-  color: $color-gray;
+  // クリーム地なので $color-gray は 4.34 で基準に届かない（2026-12-24）
+  color: $color-gray-tinted;
 
   a {
     text-decoration: underline;

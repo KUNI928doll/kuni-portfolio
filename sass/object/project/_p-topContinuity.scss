@@ -61,7 +61,8 @@
   display: block;
   font-family: $ff-sans;
   font-size: rem(13);
-  color: $color-gray;
+  // ほぼ白（$color-nearwhite）の上なので $color-gray は 4.45 で基準に届かない（2026-12-24）
+  color: $color-gray-tinted;
 
   @include mq(md) {
     display: inline;

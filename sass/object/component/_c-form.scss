@@ -51,7 +51,8 @@
   background: $color-gray;
 }
 .c-form__any {
-  color: $color-gray;
+  // 緑地なので $color-gray（3.62）では基準に届かない（2026-12-24）
+  color: $color-gray-tinted;
   background: $color-green;
 }
 

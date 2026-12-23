@@ -11,7 +11,8 @@
       <figure class="p-topAbout__photo js-reveal js-reveal--left">
         <picture>
           <source srcset="<?php echo $img; ?>/about-photo.webp" type="image/webp">
-          <img src="<?php echo $img; ?>/about-photo.png" alt="" width="634" height="774" loading="lazy">
+          <?php // 2026-12-24 alt="" だと読み上げソフトに飛ばされる。本人の写真なので名前を入れる ?>
+          <img src="<?php echo $img; ?>/about-photo.png" alt="國崎 彩佳" width="634" height="774" loading="lazy">
         </picture>
         <span class="p-topAbout__flower js-parallax" data-parallax="0.16" aria-hidden="true">
           <img src="<?php echo $img; ?>/about-flower.svg" alt="">

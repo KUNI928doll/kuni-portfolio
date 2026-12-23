@@ -1,11 +1,21 @@
 // カラーパレット（Figma styles.json 由来）
 $color-text: #303030; // 黒（本文・見出し）
-$color-gray: #7d7a7a; // 灰色（補助テキスト）
+// 2026-12-24 #7d7a7a から #767676 へ。白地でのコントラストが 4.25 で、
+// 読みやすさの基準（WCAG AA 4.5:1）に届いていなかった。#767676 で 4.54
+$color-gray: #767676; // 灰色（補助テキスト。白地で 4.54:1）
+// 白以外の背景（ほぼ白・緑・クリーム）の上に置く補助テキスト。
+// $color-gray だと緑地 3.87・ほぼ白 4.45 で基準に届かないため、もう一段濃くする
+// ★補助テキストを置くときは、下の背景を見てどちらを使うか決める
+//   白（#ffffff）             → $color-gray
+//   それ以外（ほぼ白・緑・クリーム）→ $color-gray-tinted
+$color-gray-tinted: #6b6b6b; // 緑地 4.54:1 / クリーム 5.09:1 / ほぼ白 5.22:1
 $color-white: #ffffff; // 白
 $color-nearwhite: #fffcfc; // ほぼ白
 
 $color-green: #e5efeb; // くすみグリーン（header / contact 背景）
 $color-green-dark: #4f7d6b; // 濃いくすみグリーン（制作ポイント見出しの文字・線。白地でコントラスト 4.5:1 以上）
+// 緑地（$color-green）の上に置くリンク用。$color-green-dark は緑地だと 3.99 で基準に届かない
+$color-green-darker: #497463; // 緑地 4.51:1 / 白地 5.30:1
 $color-red: #f1e4e2; // くすみレッド（service 左円 / flow 赤カード）
 $color-cream: #fdfaec; // 明るめクリーム（works / about 背景）
 $color-cream-dim: rgba(244, 242, 230, 0.5); // くすみクリーム 50%
