@@ -21,6 +21,9 @@
       $work_period = get_post_meta(get_the_ID(), 'works_period', true);
       $work_tools = get_post_meta(get_the_ID(), 'works_tools', true);
       $work_tech = array_filter(array_map('trim', preg_split('/[,、，]/u', (string) get_post_meta(get_the_ID(), 'works_tech', true))));
+      // 2026-12-24 項目名を「制作時期／制作期間／制作ポイント」から「時期／期間／ポイント」に変えた。
+      // 保守・運用だけを引き受けている案件（こっしー様）に「制作」と付くと、事実と違う表示になるため。
+      // 制作した案件でも「時期」「期間」「ポイント」で意味は通る
       $has_content = trim(get_the_content()) !== '';
       $prev_work = get_previous_post();
   ?>
@@ -79,7 +82,7 @@
               <?php endif; ?>
               <?php if ($work_date) : ?>
                 <div class="p-worksSingle__row">
-                  <dt class="p-worksSingle__term">制作時期</dt>
+                  <dt class="p-worksSingle__term">時期</dt>
                   <dd class="p-worksSingle__desc"><?php echo esc_html($work_date); ?></dd>
                 </div>
               <?php endif; ?>
@@ -103,7 +106,7 @@
               <?php endif; ?>
               <?php if ($work_period) : ?>
                 <div class="p-worksSingle__row">
-                  <dt class="p-worksSingle__term">制作期間</dt>
+                  <dt class="p-worksSingle__term">期間</dt>
                   <dd class="p-worksSingle__desc"><?php echo esc_html($work_period); ?></dd>
                 </div>
               <?php endif; ?>
@@ -139,7 +142,7 @@
               <?php endif; ?>
               <?php if ($has_content) : ?>
                 <div class="p-worksSingle__row">
-                  <dt class="p-worksSingle__term">制作ポイント</dt>
+                  <dt class="p-worksSingle__term">ポイント</dt>
                   <dd class="p-worksSingle__desc p-worksSingle__body"><?php the_content(); ?></dd>
                 </div>
               <?php endif; ?>

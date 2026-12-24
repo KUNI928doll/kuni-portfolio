@@ -70,6 +70,11 @@ function tsumugu_works_title_suffix($post_id) {
   if (strpos($role, 'LP') !== false) {
     return 'LPコーディング';
   }
+  // 2026-12-24 保守・運用だけを引き受けている案件に「コーディング」と付いていたので足した。
+  // 制作もしている案件は上の3つで先に決まるので、ここには落ちてこない
+  if (strpos($role, '保守') !== false || strpos($role, '運用') !== false) {
+    return 'サイトの保守運用';
+  }
   return 'コーディング';
 }
 add_filter('document_title_separator', function () {
@@ -106,11 +111,16 @@ add_action('wp_head', function () {
     if ($summary) {
       // 共通説明文はつながない。つなぐと 120 字で切られて文が途中で終わるため、
       // 実績そのものの情報だけで完結させる
-      $desc = get_the_title() . '（' . $summary . '）の制作実績。';
+      // 2026-12-24 保守・運用だけの案件に「の制作実績。」と出ていたので、
+      // タイトルに足す言葉と同じ判定で言い分ける
+      $is_maintenance = tsumugu_works_title_suffix(get_the_ID()) === 'サイトの保守運用';
+      $desc = get_the_title() . '（' . $summary . '）の' . ($is_maintenance ? '保守運用の実績。' : '制作実績。');
       $role = array_filter(array_map('trim', explode('／', (string) get_post_meta(get_the_ID(), 'works_role', true))));
       $tech = array_filter(array_map('trim', preg_split('/[,、，]/u', (string) get_post_meta(get_the_ID(), 'works_tech', true))));
       $extra = [];
-      if ($role) {
+      // 保守・運用の案件は、上の一文がすでに「保守運用の実績」なので、
+      // 作業内容をそのまま足すと「保守運用」が2回出てしまう（2026-12-24）
+      if ($role && !$is_maintenance) {
         $extra[] = implode('・', $role) . 'を担当しました。';
       }
       if ($tech) {
