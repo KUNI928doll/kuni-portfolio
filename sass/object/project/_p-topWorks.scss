@@ -216,8 +216,17 @@
 
   a {
     color: $color-text;
+    position: relative;
     text-decoration: underline;
     text-underline-offset: rem(4);
+
+    // 2026-12-24 押せる範囲が 768px 幅で 20px しかなく、推奨の 24px に届いていなかった。
+    // 下線の位置を動かさずに広げたいので、見えない当たり判定を上下 6px ずつ重ねる
+    &::before {
+      content: '';
+      position: absolute;
+      inset: rem(-6) 0;
+    }
 
     @include hover {
       text-decoration: none;

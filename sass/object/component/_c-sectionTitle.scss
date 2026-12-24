@@ -54,6 +54,9 @@
 .c-sectionTitle__en {
   font-family: $ff-en;
   font-size: rem(24);
+  // 2026-12-24 日本語の見出しが長いページ（/support/）で、英語が「Trou / ble」のように
+  // 途中で割れていた。英語は 1 語で 1 かたまりなので、ここだけ折り返さない
+  white-space: nowrap;
 
   @include mq(under-md) {
     font-size: rem(20);

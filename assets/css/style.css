@@ -967,8 +967,14 @@ body.is-loaded .js-afterTyping {
 }
 .c-form__consent a {
   color: #303030;
+  position: relative;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+.c-form__consent a::before {
+  content: "";
+  position: absolute;
+  inset: -0.25rem 0;
 }
 @media (any-hover: hover) {
   .c-form__consent a:hover {
@@ -1133,6 +1139,7 @@ body.is-loaded .js-afterTyping {
 .c-sectionTitle__en {
   font-family: "Inter", "Noto Sans JP", sans-serif;
   font-size: 1.5rem;
+  white-space: nowrap;
 }
 @media (max-width: 767.98px) {
   .c-sectionTitle__en {
@@ -1293,7 +1300,13 @@ body.is-loaded .js-afterTyping {
 
 .c-breadcrumb__link {
   color: #6b6b6b;
+  position: relative;
   transition: color 0.3s ease;
+}
+.c-breadcrumb__link::before {
+  content: "";
+  position: absolute;
+  inset: -0.4375rem 0;
 }
 @media (any-hover: hover) {
   .c-breadcrumb__link:hover {
@@ -2220,8 +2233,14 @@ body.is-loaded .p-fv__pencil {
 }
 .p-topWorks__history a {
   color: #303030;
+  position: relative;
   text-decoration: underline;
   text-underline-offset: 0.25rem;
+}
+.p-topWorks__history a::before {
+  content: "";
+  position: absolute;
+  inset: -0.375rem 0;
 }
 @media (any-hover: hover) {
   .p-topWorks__history a:hover {
@@ -2335,7 +2354,7 @@ body.is-loaded .p-fv__pencil {
 .p-topNeeds__link::before {
   content: "";
   position: absolute;
-  inset: -0.125rem 0;
+  inset: -0.375rem 0;
 }
 .p-topNeeds__link::after {
   content: "";
@@ -4061,6 +4080,11 @@ body.is-loaded .p-fv__pencil {
   border-bottom: 1px solid currentColor;
   transition: opacity 0.3s ease;
 }
+.p-topContact__channelLink::before {
+  content: "";
+  position: absolute;
+  inset: -0.25rem 0;
+}
 .p-topContact__channelLink::after {
   content: "";
   position: absolute;
@@ -4345,6 +4369,458 @@ body.is-loaded .p-fv__pencil {
 }
 .p-page__body :first-child {
   margin-top: 0;
+}
+
+/************************************************************************
+* ホームページのお困りごと（/support/）— 事業主の方向けのページ
+*
+* トップは制作会社様向けなので、言葉も見た目も少しやわらかくする。
+* 文字は本文より気持ち大きく、1 行の情報量を減らして読みやすさを優先する。
+*
+* 背景はトップと同じ並べ方（白 → クリーム → 白 → ほぼ白 → 白 → クリーム）。
+* 最後の問い合わせがくすみグリーンなので、その直前はクリームにして色を続けない。
+************************************************************************/
+.p-support__breadcrumb {
+  margin-top: 1.5rem;
+}
+
+/* ── 導入 ───────────────────────────────── */
+.p-support__intro {
+  padding-block: 3rem 4.5rem;
+}
+@media (min-width: 768px) {
+  .p-support__intro {
+    padding-block: 3.5rem 6rem;
+  }
+}
+
+.p-support__catch {
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.375rem;
+  line-height: 1.7;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .p-support__catch {
+    font-size: 1.875rem;
+    line-height: 1.6;
+  }
+}
+
+.p-support__lead {
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 2;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .p-support__lead {
+    margin-top: 2rem;
+    font-size: 1rem;
+  }
+}
+@media (max-width: 767.98px) {
+  .p-support__lead br {
+    display: none;
+  }
+}
+
+/* ── こんなことで止まっていませんか ───────────────── */
+.p-support__trouble {
+  padding-block: 4rem;
+  background: #fdfaec;
+}
+@media (min-width: 768px) {
+  .p-support__trouble {
+    padding-block: 6rem;
+  }
+}
+
+.p-support__troubleList {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .p-support__troubleList {
+    margin-top: 3rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 1.5rem;
+  }
+}
+
+.p-support__troubleItem {
+  padding: 1.375rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid #f0edeb;
+  border-radius: 0.75rem;
+  box-shadow: 0.25rem 0.375rem 1rem rgba(48, 48, 48, 0.06);
+}
+
+.p-support__troubleVoice {
+  font-family: "Kiwi Maru", serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #4f7d6b;
+}
+@media (min-width: 768px) {
+  .p-support__troubleVoice {
+    font-size: 1.0625rem;
+  }
+}
+
+.p-support__troubleNote {
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .p-support__troubleNote {
+    margin-top: 2.25rem;
+    font-size: 1rem;
+  }
+}
+
+/* ── お受けしていること ──────────────────────── */
+.p-support__menu {
+  padding-block: 4rem;
+}
+@media (min-width: 768px) {
+  .p-support__menu {
+    padding-block: 6rem;
+  }
+}
+
+.p-support__menuList {
+  margin-top: 2rem;
+  max-width: 45rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 0.125rem;
+}
+@media (min-width: 768px) {
+  .p-support__menuList {
+    margin-top: 3rem;
+  }
+}
+
+.p-support__menuItem {
+  position: relative;
+  padding: 1rem 1rem 1rem 2.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  border-bottom: 1px dashed #f0edeb;
+}
+@media (min-width: 768px) {
+  .p-support__menuItem {
+    font-size: 1rem;
+  }
+}
+.p-support__menuItem:first-child {
+  border-top: 1px dashed #f0edeb;
+}
+.p-support__menuItem::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  left: 0.875rem;
+  width: 0.75rem;
+  height: 0.4375rem;
+  border-left: 2px solid #4f7d6b;
+  border-bottom: 2px solid #4f7d6b;
+  rotate: -45deg;
+}
+@media (min-width: 768px) {
+  .p-support__menuItem::before {
+    top: 1.5625rem;
+  }
+}
+
+.p-support__menuNote {
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .p-support__menuNote {
+    margin-top: 2.25rem;
+    font-size: 1rem;
+  }
+}
+
+/* ── 実際にお任せいただいていること ─────────────── */
+.p-support__case {
+  padding-block: 4rem;
+  background: #fffcfc;
+}
+@media (min-width: 768px) {
+  .p-support__case {
+    padding-block: 6rem;
+  }
+}
+
+.p-support__caseList {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .p-support__caseList {
+    margin-top: 3rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.p-support__caseItem {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.5rem;
+  background: #ffffff;
+  border: 1px solid #f0edeb;
+  border-radius: 0.75rem;
+  box-shadow: 0.25rem 0.375rem 1rem rgba(48, 48, 48, 0.06);
+}
+
+.p-support__caseName {
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #4f7d6b;
+}
+@media (min-width: 768px) {
+  .p-support__caseName {
+    font-size: 1.1875rem;
+  }
+}
+
+.p-support__caseWho {
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: #767676;
+}
+
+.p-support__caseText {
+  flex-grow: 1;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.9;
+  border-top: 1px dashed #f0edeb;
+}
+@media (min-width: 768px) {
+  .p-support__caseText {
+    font-size: 0.9375rem;
+  }
+}
+
+.p-support__caseLink {
+  margin-top: 1.25rem;
+  align-self: flex-start;
+  position: relative;
+  padding-right: 1.375rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #4f7d6b;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.3s ease;
+}
+.p-support__caseLink::before {
+  content: "";
+  position: absolute;
+  inset: -0.375rem 0;
+}
+.p-support__caseLink::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  translate: 0 -50%;
+  rotate: 45deg;
+}
+@media (any-hover: hover) {
+  .p-support__caseLink:hover {
+    opacity: 0.6;
+  }
+}
+.p-support__caseLink:focus-visible {
+  outline: 2px solid #767676;
+  outline-offset: 0.25rem;
+}
+
+/* ── 預かったあと、毎月していること ─────────────── */
+.p-support__maintenance {
+  padding-block: 4rem;
+}
+@media (min-width: 768px) {
+  .p-support__maintenance {
+    padding-block: 6rem;
+  }
+}
+
+.p-support__maintenanceLead {
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .p-support__maintenanceLead {
+    margin-top: 2.25rem;
+    font-size: 1rem;
+  }
+}
+
+.p-support__maintenanceList {
+  margin-top: 1.75rem;
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .p-support__maintenanceList {
+    margin-top: 2.5rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.p-support__maintenanceItem {
+  padding: 1.5rem 1.25rem;
+  background: rgba(244, 242, 230, 0.5);
+  border-radius: 0.75rem;
+}
+
+.p-support__maintenanceTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #4f7d6b;
+}
+
+.p-support__maintenanceText {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+@media (min-width: 768px) {
+  .p-support__maintenanceText {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ── いくらかかるか ──────────────────────── */
+.p-support__price {
+  padding-block: 4rem;
+  background: #fdfaec;
+}
+@media (min-width: 768px) {
+  .p-support__price {
+    padding-block: 6rem;
+  }
+}
+
+.p-support__priceSteps {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .p-support__priceSteps {
+    margin-top: 3rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.p-support__priceStep {
+  position: relative;
+  padding: 1.75rem 1.25rem 1.5rem;
+  background: #ffffff;
+  border: 1px solid #f0edeb;
+  border-radius: 0.75rem;
+}
+
+.p-support__priceNum {
+  font-family: "Sacramento", cursive;
+  font-size: 2.125rem;
+  line-height: 1;
+  color: #4f7d6b;
+}
+@media (min-width: 768px) {
+  .p-support__priceNum {
+    font-size: 2.375rem;
+  }
+}
+
+.p-support__priceTitle {
+  margin-top: 0.625rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+@media (min-width: 768px) {
+  .p-support__priceTitle {
+    font-size: 1.0625rem;
+  }
+}
+
+.p-support__priceText {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+@media (min-width: 768px) {
+  .p-support__priceText {
+    font-size: 0.9375rem;
+  }
+}
+
+.p-support__monthly {
+  margin-top: 2rem;
+  max-width: 47.5rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem;
+  background: #ffffff;
+  border: 1px dashed #4f7d6b;
+  border-radius: 0.75rem;
+}
+@media (min-width: 768px) {
+  .p-support__monthly {
+    margin-top: 2.5rem;
+    padding: 1.75rem 2rem;
+  }
+}
+
+.p-support__monthlyTitle {
+  font-family: "Kiwi Maru", serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #4f7d6b;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .p-support__monthlyTitle {
+    font-size: 1.125rem;
+  }
+}
+
+.p-support__monthlyText {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+@media (min-width: 768px) {
+  .p-support__monthlyText {
+    font-size: 0.9375rem;
+    text-align: center;
+  }
 }
 
 .p-notFound {
@@ -4985,8 +5461,14 @@ body.is-loaded .p-fv__pencil {
 }
 
 .p-worksSingle__url {
+  position: relative;
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+.p-worksSingle__url::before {
+  content: "";
+  position: absolute;
+  inset: -0.375rem 0;
 }
 @media (any-hover: hover) {
   .p-worksSingle__url:hover {

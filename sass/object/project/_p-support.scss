@@ -1,0 +1,451 @@
+@use 'global' as *;
+
+/************************************************************************
+* ホームページのお困りごと（/support/）— 事業主の方向けのページ
+*
+* トップは制作会社様向けなので、言葉も見た目も少しやわらかくする。
+* 文字は本文より気持ち大きく、1 行の情報量を減らして読みやすさを優先する。
+*
+* 背景はトップと同じ並べ方（白 → クリーム → 白 → ほぼ白 → 白 → クリーム）。
+* 最後の問い合わせがくすみグリーンなので、その直前はクリームにして色を続けない。
+************************************************************************/
+
+.p-support {
+  // 各セクションの中の見出しは、トップと同じ c-sectionTitle を使うのでここでは書かない
+}
+
+.p-support__breadcrumb {
+  margin-top: rem(24);
+}
+
+/* ── 導入 ───────────────────────────────── */
+
+.p-support__intro {
+  padding-block: rem(48) rem(72);
+
+  @include mq(md) {
+    padding-block: rem(56) rem(96);
+  }
+}
+
+// このページでいちばん伝えたい一文。見出し（h1）はヒーローにあるので、ここは本文扱い
+.p-support__catch {
+  font-family: $ff-serif;
+  font-size: rem(22);
+  line-height: 1.7;
+  text-align: center;
+
+  @include mq(md) {
+    font-size: rem(30);
+    line-height: 1.6;
+  }
+}
+
+.p-support__lead {
+  margin-top: rem(24);
+  font-size: rem(15);
+  line-height: 2;
+  text-align: center;
+
+  @include mq(md) {
+    margin-top: rem(32);
+    font-size: rem(16);
+  }
+
+  // SP は幅が足りず不自然な位置で切れるため、改行は PC だけにする
+  br {
+    @include mq(under-md) {
+      display: none;
+    }
+  }
+}
+
+/* ── こんなことで止まっていませんか ───────────────── */
+
+.p-support__trouble {
+  padding-block: rem(64);
+  background: $color-cream;
+
+  @include mq(md) {
+    padding-block: rem(96);
+  }
+}
+
+.p-support__troubleList {
+  margin-top: rem(32);
+  display: grid;
+  gap: rem(16);
+
+  @include mq(md) {
+    margin-top: rem(48);
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(20) rem(24);
+  }
+}
+
+.p-support__troubleItem {
+  padding: rem(22) rem(20);
+  background: $color-white;
+  border: 1px solid $color-shadow;
+  border-radius: rem(12);
+  box-shadow: rem(4) rem(6) rem(16) rgba($color-text, 0.06);
+}
+
+// 相手の言葉。かぎかっこを含めて 1 かたまりで読ませる
+.p-support__troubleVoice {
+  font-family: $ff-serif;
+  font-size: rem(16);
+  line-height: 1.8;
+  color: $color-green-dark;
+
+  @include mq(md) {
+    font-size: rem(17);
+  }
+}
+
+.p-support__troubleNote {
+  margin-top: rem(28);
+  font-size: rem(15);
+  line-height: 1.9;
+  text-align: center;
+
+  @include mq(md) {
+    margin-top: rem(36);
+    font-size: rem(16);
+  }
+}
+
+/* ── お受けしていること ──────────────────────── */
+
+.p-support__menu {
+  padding-block: rem(64);
+
+  @include mq(md) {
+    padding-block: rem(96);
+  }
+}
+
+.p-support__menuList {
+  margin-top: rem(32);
+  max-width: rem(720);
+  margin-inline: auto;
+  display: grid;
+  gap: rem(2);
+
+  @include mq(md) {
+    margin-top: rem(48);
+  }
+}
+
+.p-support__menuItem {
+  position: relative;
+  padding: rem(16) rem(16) rem(16) rem(40);
+  font-size: rem(15);
+  line-height: 1.8;
+  border-bottom: 1px dashed $color-shadow;
+
+  @include mq(md) {
+    font-size: rem(16);
+  }
+
+  &:first-child {
+    border-top: 1px dashed $color-shadow;
+  }
+
+  // 行頭のチェック印
+  &::before {
+    content: '';
+    position: absolute;
+    top: rem(24);
+    left: rem(14);
+    width: rem(12);
+    height: rem(7);
+    border-left: 2px solid $color-green-dark;
+    border-bottom: 2px solid $color-green-dark;
+    rotate: -45deg;
+
+    @include mq(md) {
+      top: rem(25);
+    }
+  }
+}
+
+.p-support__menuNote {
+  margin-top: rem(28);
+  font-size: rem(15);
+  line-height: 1.9;
+  text-align: center;
+
+  @include mq(md) {
+    margin-top: rem(36);
+    font-size: rem(16);
+  }
+}
+
+/* ── 実際にお任せいただいていること ─────────────── */
+
+.p-support__case {
+  padding-block: rem(64);
+  background: $color-nearwhite;
+
+  @include mq(md) {
+    padding-block: rem(96);
+  }
+}
+
+.p-support__caseList {
+  margin-top: rem(32);
+  display: grid;
+  gap: rem(20);
+
+  @include mq(md) {
+    margin-top: rem(48);
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(28);
+  }
+}
+
+.p-support__caseItem {
+  display: flex;
+  flex-direction: column;
+  padding: rem(28) rem(24);
+  background: $color-white;
+  border: 1px solid $color-shadow;
+  border-radius: rem(12);
+  box-shadow: rem(4) rem(6) rem(16) rgba($color-text, 0.06);
+}
+
+.p-support__caseName {
+  font-family: $ff-serif;
+  font-size: rem(18);
+  line-height: 1.6;
+  color: $color-green-dark;
+
+  @include mq(md) {
+    font-size: rem(19);
+  }
+}
+
+// 背景が白なので $color-gray でよい（白地 4.54:1）
+.p-support__caseWho {
+  margin-top: rem(6);
+  font-size: rem(13);
+  line-height: 1.7;
+  color: $color-gray;
+}
+
+.p-support__caseText {
+  flex-grow: 1;
+  margin-top: rem(16);
+  padding-top: rem(16);
+  font-size: rem(14);
+  line-height: 1.9;
+  border-top: 1px dashed $color-shadow;
+
+  @include mq(md) {
+    font-size: rem(15);
+  }
+}
+
+.p-support__caseLink {
+  margin-top: rem(20);
+  align-self: flex-start;
+  position: relative;
+  padding-right: rem(22);
+  font-size: rem(14);
+  line-height: 1.5;
+  color: $color-green-dark;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.3s ease;
+
+  // 押せる範囲を 24px 以上にするための、見えない当たり判定。
+  // 文字の高さが 768px 幅で 13px しかないので、上下 5px ずつ重ねて 23px…では
+  // まだ届かず、実測しながら 6px まで広げた（24px 以上）
+  &::before {
+    content: '';
+    position: absolute;
+    inset: rem(-6) 0;
+  }
+
+  // 右向きの小さな矢印
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: rem(4);
+    width: rem(6);
+    height: rem(6);
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    translate: 0 -50%;
+    rotate: 45deg;
+  }
+
+  @include hover {
+    opacity: 0.6;
+  }
+  &:focus-visible {
+    outline: 2px solid $color-gray;
+    outline-offset: rem(4);
+  }
+}
+
+/* ── 預かったあと、毎月していること ─────────────── */
+
+.p-support__maintenance {
+  padding-block: rem(64);
+
+  @include mq(md) {
+    padding-block: rem(96);
+  }
+}
+
+.p-support__maintenanceLead {
+  margin-top: rem(28);
+  font-size: rem(15);
+  line-height: 1.9;
+  text-align: center;
+
+  @include mq(md) {
+    margin-top: rem(36);
+    font-size: rem(16);
+  }
+}
+
+.p-support__maintenanceList {
+  margin-top: rem(28);
+  display: grid;
+  gap: rem(16);
+
+  @include mq(md) {
+    margin-top: rem(40);
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(24);
+  }
+}
+
+.p-support__maintenanceItem {
+  padding: rem(24) rem(20);
+  background: $color-cream-dim;
+  border-radius: rem(12);
+}
+
+.p-support__maintenanceTitle {
+  font-size: rem(16);
+  font-weight: $fw-bold;
+  line-height: 1.7;
+  color: $color-green-dark;
+}
+
+// 背景がくすみクリームなので、補助の本文も $color-text のまま（薄くしない）
+.p-support__maintenanceText {
+  margin-top: rem(12);
+  font-size: rem(14);
+  line-height: 1.9;
+
+  @include mq(md) {
+    font-size: rem(15);
+  }
+}
+
+/* ── いくらかかるか ──────────────────────── */
+
+.p-support__price {
+  padding-block: rem(64);
+  background: $color-cream;
+
+  @include mq(md) {
+    padding-block: rem(96);
+  }
+}
+
+.p-support__priceSteps {
+  margin-top: rem(32);
+  display: grid;
+  gap: rem(16);
+
+  @include mq(md) {
+    margin-top: rem(48);
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(24);
+  }
+}
+
+.p-support__priceStep {
+  position: relative;
+  padding: rem(28) rem(20) rem(24);
+  background: $color-white;
+  border: 1px solid $color-shadow;
+  border-radius: rem(12);
+}
+
+// 手書き風の番号。読み上げでは飛ばす（aria-hidden）
+.p-support__priceNum {
+  font-family: $ff-script;
+  font-size: rem(34);
+  line-height: 1;
+  color: $color-green-dark;
+
+  @include mq(md) {
+    font-size: rem(38);
+  }
+}
+
+.p-support__priceTitle {
+  margin-top: rem(10);
+  font-size: rem(16);
+  font-weight: $fw-bold;
+  line-height: 1.7;
+
+  @include mq(md) {
+    font-size: rem(17);
+  }
+}
+
+.p-support__priceText {
+  margin-top: rem(12);
+  font-size: rem(14);
+  line-height: 1.9;
+
+  @include mq(md) {
+    font-size: rem(15);
+  }
+}
+
+.p-support__monthly {
+  margin-top: rem(32);
+  max-width: rem(760);
+  margin-inline: auto;
+  padding: rem(24) rem(20);
+  background: $color-white;
+  border: 1px dashed $color-green-dark;
+  border-radius: rem(12);
+
+  @include mq(md) {
+    margin-top: rem(40);
+    padding: rem(28) rem(32);
+  }
+}
+
+.p-support__monthlyTitle {
+  font-family: $ff-serif;
+  font-size: rem(17);
+  line-height: 1.7;
+  color: $color-green-dark;
+  text-align: center;
+
+  @include mq(md) {
+    font-size: rem(18);
+  }
+}
+
+.p-support__monthlyText {
+  margin-top: rem(12);
+  font-size: rem(14);
+  line-height: 1.9;
+
+  @include mq(md) {
+    font-size: rem(15);
+    text-align: center;
+  }
+}

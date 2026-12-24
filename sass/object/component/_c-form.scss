@@ -126,8 +126,17 @@
 
   a {
     color: $color-text;
+    position: relative;
     text-decoration: underline;
     text-underline-offset: 0.2em;
+
+    // 2026-12-24 押せる範囲が高さ 19〜24px しかなく、推奨の 24px に届いていなかった。
+    // 文の見た目を変えずに広げたいので、見えない当たり判定を上下 4px ずつ重ねる
+    &::before {
+      content: '';
+      position: absolute;
+      inset: rem(-4) 0;
+    }
 
     @include hover {
       opacity: $opacity;

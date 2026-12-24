@@ -24,7 +24,17 @@
 .c-breadcrumb__link {
   // クリーム地に乗るので $color-gray は 4.34 で基準に届かない（2026-12-24）
   color: $color-gray-tinted;
+  position: relative;
   transition: color 0.3s ease;
+
+  // 2026-12-24 押せる範囲が高さ 16〜21px しかなく、推奨の 24px に届いていなかった。
+  // 文字の位置を動かさずに広げたいので、見えない当たり判定を上下 7px ずつ重ねる
+  // （いちばん字が小さくなる 768px 幅で測って決めた）
+  &::before {
+    content: '';
+    position: absolute;
+    inset: rem(-7) 0;
+  }
 
   @include hover {
     color: $color-text;

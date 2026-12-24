@@ -103,6 +103,14 @@
   border-bottom: 1px solid currentColor;
   transition: opacity 0.3s ease;
 
+  // 2026-12-24 押せる範囲が高さ 19〜23px しかなく、推奨の 24px に届いていなかった。
+  // 下線の位置を動かさずに広げたいので、見えない当たり判定を上下 4px ずつ重ねる
+  &::before {
+    content: '';
+    position: absolute;
+    inset: rem(-4) 0;
+  }
+
   // 外部に出ることが分かる小さな矢印
   &::after {
     content: '';
