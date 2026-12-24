@@ -4537,6 +4537,24 @@ body.is-loaded .p-fv__pencil {
   }
 }
 
+.p-support__menuAdd {
+  margin-top: 1.75rem;
+  max-width: 45rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  text-align: center;
+  background: #e5efeb;
+  border-radius: 0.75rem;
+}
+@media (min-width: 768px) {
+  .p-support__menuAdd {
+    margin-top: 2.25rem;
+    font-size: 1rem;
+  }
+}
+
 .p-support__menuNote {
   margin-top: 1.75rem;
   font-size: 0.9375rem;

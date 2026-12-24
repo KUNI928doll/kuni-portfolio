@@ -170,6 +170,26 @@
   }
 }
 
+// 2026-12-24 追加。リストの中に混ぜず外に出している。
+// リストは「小さな直しから」の順に並べたいので、そこに「新しく作る」を入れると
+// 小さな相談がしにくくなる。見落とされないよう、枠で少し持ち上げる
+.p-support__menuAdd {
+  margin-top: rem(28);
+  max-width: rem(720);
+  margin-inline: auto;
+  padding: rem(16) rem(20);
+  font-size: rem(15);
+  line-height: 1.9;
+  text-align: center;
+  background: $color-green;
+  border-radius: rem(12);
+
+  @include mq(md) {
+    margin-top: rem(36);
+    font-size: rem(16);
+  }
+}
+
 .p-support__menuNote {
   margin-top: rem(28);
   font-size: rem(15);

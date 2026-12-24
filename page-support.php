@@ -47,8 +47,8 @@
   <!-- Intro -->
   <section class="p-support__intro">
     <div class="l-container">
-      <p class="p-support__catch js-reveal js-reveal--up">ホームページの「そのままになっていること」、<br>引き取ります。</p>
-      <p class="p-support__lead js-reveal" data-reveal-delay="120">作ってくれた人と連絡が取れない。<br>直したいところはあるけれど、誰に頼めばいいか分からない。<br>そういうホームページを、そのままお預かりしています。</p>
+      <p class="p-support__catch js-reveal js-reveal--up">ホームページのこと、<br>まとめて引き取ります。</p>
+      <p class="p-support__lead js-reveal" data-reveal-delay="120">直したいところが、そのままになっている。<br>作ってくれた人と連絡が取れない。<br>そろそろ新しくしたいけれど、何から始めればいいか分からない。<br>ホームページのことで止まっているなら、そこから引き取ります。</p>
       <?php get_template_part('includes/parts/cta', null, [
         'label' => ['気になっているところを', '相談する'],
         'note'  => '「この文字だけ直したい」のひとことだけでも大丈夫です',
@@ -58,13 +58,17 @@
 
   <!-- Trouble -->
   <?php
-  // この 4 つは、本人が書いたエンド向け営業文（2026-12-15）の言葉がそのまま元。
+  // 上の 4 つは、本人が書いたエンド向け営業文（2026-12-15）の言葉がそのまま元。
+  // 下の 2 つは 2026-12-24 に追加。リニューアル・新規も受けたいのに、
+  // いま持っている人だけに向けたページに見えていたため。
   // 事業主の方から実際に聞いた言葉が増えたら、ここに足す。推測で足さない
   $support_troubles = [
     'この文字だけ直したいのに、どこを触ればいいか分からない',
     '写真が古いまま。新しいものに変えたい',
     'スマホで見ると崩れているのが、ずっと気になっている',
     '作ってくれた方と、連絡が取れなくなってしまった',
+    '古いまま何年も経っている。そろそろ作り直したい',
+    'まだホームページがない。でも何から始めればいいか分からない',
   ];
   ?>
   <section class="p-support__trouble" id="trouble">
@@ -108,6 +112,7 @@
           <li class="p-support__menuItem js-reveal" data-reveal-delay="<?php echo (int) $i * 80; ?>"><?php echo esc_html($item); ?></li>
         <?php endforeach; ?>
       </ul>
+      <p class="p-support__menuAdd js-reveal">ホームページを新しく作る、いまのサイトを作り直す、というご相談もお受けしています。</p>
       <p class="p-support__menuNote js-reveal">むずかしい言葉は使いません。「ここをこうしたい」とだけ教えてください。</p>
     </div>
   </section>
