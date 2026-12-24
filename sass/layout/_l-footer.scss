@@ -5,12 +5,13 @@
 .l-footer {
   position: relative;
   display: flex;
-  justify-content: center;
+  flex-direction: column; // 2026-12-24 ロゴの下にリンクを 1 本置くため縦並びにした
+  align-items: center;
   padding-bottom: rem(24);
   background: $color-nearwhite;
 
   @include mq(md) {
-    padding-bottom: 0; // ロゴ画像の下側の透明余白がそのまま下余白になる
+    padding-bottom: rem(32); // リンクを置いたので、下に少しだけ余白を残す
   }
   // 上端のノート型の波（直前のセクションへ食い込む near-white の波型遷移・全幅）
   // SVG の縦横比（1366 / 214）と揃えないと、縮小されて中央に小さく表示されるため注意
@@ -36,5 +37,46 @@
     width: rem(270); // カンプの線画の見た目幅（約 230px）に合わせる
     height: rem(198); // 画像下側の透明余白を切り詰め、ページ下端までの余白をカンプに合わせる
     overflow: clip;
+  }
+}
+
+// 事業主の方向けのページ（/support/）への入口。
+// 目立たせすぎず、でも見つかる大きさに置く
+.l-footer__nav {
+  margin-top: rem(16);
+  text-align: center;
+
+  @include mq(md) {
+    margin-top: rem(4); // ロゴ画像の下の透明余白ぶん、詰めてよい
+  }
+}
+
+.l-footer__navLink {
+  position: relative;
+  display: inline-block;
+  padding: rem(6) rem(4); // 押せる範囲を 24px 以上にする
+  font-size: rem(13);
+  line-height: 1.7;
+  color: $color-gray-tinted; // ほぼ白の地なので $color-gray では 4.45 で届かない
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color 0.3s ease;
+
+  @include mq(md) {
+    font-size: rem(14);
+  }
+
+  @include hover {
+    color: $color-text;
+  }
+  &:focus-visible {
+    outline: 2px solid $color-gray;
+    outline-offset: rem(2);
+  }
+  // 今いるページでは押せないようにする
+  &[aria-current='page'] {
+    color: $color-text;
+    text-decoration: none;
+    pointer-events: none;
   }
 }

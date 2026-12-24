@@ -543,13 +543,14 @@ body.is-loaded .js-afterTyping {
 .l-footer {
   position: relative;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   padding-bottom: 1.5rem;
   background: #fffcfc;
 }
 @media (min-width: 768px) {
   .l-footer {
-    padding-bottom: 0;
+    padding-bottom: 2rem;
   }
 }
 .l-footer::before {
@@ -575,6 +576,47 @@ body.is-loaded .js-afterTyping {
     height: 12.375rem;
     overflow: clip;
   }
+}
+
+.l-footer__nav {
+  margin-top: 1rem;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .l-footer__nav {
+    margin-top: 0.25rem;
+  }
+}
+
+.l-footer__navLink {
+  position: relative;
+  display: inline-block;
+  padding: 0.375rem 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: #6b6b6b;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color 0.3s ease;
+}
+@media (min-width: 768px) {
+  .l-footer__navLink {
+    font-size: 0.875rem;
+  }
+}
+@media (any-hover: hover) {
+  .l-footer__navLink:hover {
+    color: #303030;
+  }
+}
+.l-footer__navLink:focus-visible {
+  outline: 2px solid #767676;
+  outline-offset: 0.125rem;
+}
+.l-footer__navLink[aria-current=page] {
+  color: #303030;
+  text-decoration: none;
+  pointer-events: none;
 }
 
 .l-lowerFv {
