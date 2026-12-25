@@ -4072,6 +4072,45 @@ body.is-loaded .p-fv__pencil {
   background: linear-gradient(transparent 60%, rgba(255, 255, 255, 0.9) 60%);
 }
 
+.p-topContact__holiday {
+  margin-top: 1.25rem;
+  max-width: 35rem;
+  margin-inline: auto;
+  padding: 1rem 1.125rem;
+  background: #ffffff;
+  border-radius: 0.75rem;
+}
+@media (min-width: 768px) {
+  .p-topContact__holiday {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.75rem;
+  }
+}
+
+.p-topContact__holidayTitle {
+  font-family: "Kiwi Maru", serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #4f7d6b;
+}
+@media (min-width: 768px) {
+  .p-topContact__holidayTitle {
+    font-size: 1rem;
+  }
+}
+
+.p-topContact__holidayText {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.9;
+}
+@media (min-width: 768px) {
+  .p-topContact__holidayText {
+    margin-top: 0.625rem;
+    font-size: 0.9375rem;
+  }
+}
+
 .p-topContact__chatwork {
   margin-top: 1rem;
   font-size: 0.8125rem;

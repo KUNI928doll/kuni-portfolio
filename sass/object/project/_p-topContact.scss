@@ -52,6 +52,44 @@
   font-weight: $fw-medium;
   background: linear-gradient(transparent 60%, rgba($color-white, 0.9) 60%);
 }
+// 年末年始のお休みのお知らせ（2026-12-25 追加）
+// 毎年 12/28〜1/4 だけ出る。すぐ上の「2営業日以内にご連絡」が守れない期間なので、
+// その約束の真下に置いている。背景がくすみグリーンなので、白く抜いて
+// 「いつもと違う案内が出ている」と気づけるようにした
+.p-topContact__holiday {
+  margin-top: rem(20);
+  max-width: rem(560);
+  margin-inline: auto;
+  padding: rem(16) rem(18);
+  background: $color-white;
+  border-radius: rem(12);
+
+  @include mq(md) {
+    margin-top: rem(24);
+    padding: rem(20) rem(28);
+  }
+}
+.p-topContact__holidayTitle {
+  font-family: $ff-serif;
+  font-size: rem(14);
+  line-height: 1.6;
+  color: $color-green-dark;
+
+  @include mq(md) {
+    font-size: rem(16);
+  }
+}
+// 白地なので本文色のまま（薄くしない）
+.p-topContact__holidayText {
+  margin-top: rem(8);
+  font-size: rem(13);
+  line-height: 1.9;
+
+  @include mq(md) {
+    margin-top: rem(10);
+    font-size: rem(15);
+  }
+}
 // Chatwork の ID（フォーム以外の連絡手段）
 .p-topContact__chatwork {
   margin-top: rem(16);

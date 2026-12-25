@@ -21,6 +21,46 @@ if (defined('WPCF7_VERSION')) {
     $cf7_form_id = (int) $cf7_posts[0];
   }
 }
+
+/**
+ * 年末年始のお休みのお知らせ（2026-12-25 本人の指示で追加）
+ *
+ * 毎年 12月28日 〜 翌1月4日 のあいだだけ自動で出る。年を書いていないので、
+ * 来年以降も何もしなくても出て、1月5日になれば勝手に消える。
+ * 曜日もその年のものを計算するので、毎年の書き直しはいらない。
+ *
+ * すぐ上の「2営業日以内にご連絡いたします」が、休みのあいだは守れない。
+ * だから約束のすぐ下に置いている。離れた場所へ動かすと、約束とお知らせがつながらない。
+ *
+ * 期間を変えるときは、下の4つの数字だけ直す。
+ * このパーツはトップと /support/ の両方で読み込まれるので、直すのはここ1か所でよい。
+ */
+$holiday_notice_from = [12, 28]; // お知らせを出し始める日
+$holiday_notice_to   = [1, 4];   // お知らせを出し終える日（この日までは出る）
+$holiday_closed_from = [12, 29]; // 休みに入る日
+$holiday_closed_to   = [1, 3];   // 休みの最終日
+
+$now_m = (int) wp_date('n');
+$now_d = (int) wp_date('j');
+$show_holiday =
+  ($now_m === $holiday_notice_from[0] && $now_d >= $holiday_notice_from[1]) ||
+  ($now_m === $holiday_notice_to[0]   && $now_d <= $holiday_notice_to[1]);
+
+$holiday_closed_label = '';
+$holiday_open_label   = '';
+if ($show_holiday) {
+  // 12月に見ているなら「今年の年末 → 来年の年始」、1月に見ているなら「去年の年末 → 今年の年始」
+  $y_end = ($now_m === 12) ? (int) wp_date('Y') : (int) wp_date('Y') - 1;
+  $youbi = ['日', '月', '火', '水', '木', '金', '土'];
+  $label = function ($month, $day, $year) use ($youbi) {
+    $ts = mktime(0, 0, 0, $month, $day, $year);
+    return sprintf('%d月%d日（%s）', (int) date('n', $ts), (int) date('j', $ts), $youbi[(int) date('w', $ts)]);
+  };
+  $holiday_closed_label = $label($holiday_closed_from[0], $holiday_closed_from[1], $y_end)
+    . 'から' . $label($holiday_closed_to[0], $holiday_closed_to[1], $y_end + 1) . 'まで';
+  // 休み明けは「最終日の翌日」。mktime が月またぎも計算してくれる
+  $holiday_open_label = $label($holiday_closed_to[0], $holiday_closed_to[1] + 1, $y_end + 1);
+}
 ?>
 <section class="p-topContact p-top__contact" id="contact">
   <div class="l-container">
@@ -30,6 +70,12 @@ if (defined('WPCF7_VERSION')) {
         <span class="p-topContact__ja">お問い合わせ</span>
       </h2>
       <p class="p-topContact__lead js-reveal" data-reveal-delay="120"><strong class="p-topContact__leadStrong">まずはメッセージで、お気軽にご相談ください。</strong><br>「この作業も頼める？」のひとことだけでも大丈夫です。<br>お役に立てるところを具体的にお返事します。<br>内容を拝見し、<strong class="p-topContact__leadStrong">2営業日以内</strong>にご連絡いたします。</p>
+      <?php if ($show_holiday) : ?>
+        <div class="p-topContact__holiday js-reveal" data-reveal-delay="140">
+          <p class="p-topContact__holidayTitle">年末年始のお休みについて</p>
+          <p class="p-topContact__holidayText"><?php echo esc_html($holiday_closed_label); ?>は、お休みをいただきます。<br>この間にいただいたお問い合わせには、<?php echo esc_html($holiday_open_label); ?>から順にご返信いたします。</p>
+        </div>
+      <?php endif; ?>
       <p class="p-topContact__chatwork js-reveal" data-reveal-delay="160">フォーム以外でも、使い慣れたほうでご連絡いただけます。</p>
       <ul class="p-topContact__channels js-reveal" data-reveal-delay="180">
         <li class="p-topContact__channel">
