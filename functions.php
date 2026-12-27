@@ -254,6 +254,41 @@ add_action('wp_body_open', function () {
 });
 
 /**
+ * お問い合わせの送信を GTM（dataLayer）に伝える（2026-12-27）
+ *
+ * Contact Form 7 は、メールの送信に成功すると document に wpcf7mailsent を投げる。
+ * それを dataLayer へ積み替えて、GTM 側で GA4 のイベント（contact_form_submit）にする。
+ *
+ * ★Site Kit のコンバージョン計測は使えない。
+ *   Site Kit は自分の gtag を出していないと動かないが、ここは GTM が GA4 を配信しているので
+ *   Site Kit 側のコード配置（useSnippet）は切ってある。切らないと同じアクセスが 2 回数えられる。
+ *   なお、Site Kit を更新すると useSnippet が true に戻ることがある（2026-12-27 に実際に戻った）。
+ *   更新したら、サイトに GT- から始まるタグが出ていないか必ず見る。
+ *
+ * この 1 つだけではまだ数えられない。GTM 側に次の 2 つが要る（2026-12-27 に設定済み）：
+ *   トリガー：カスタムイベント「contact_form_submit」
+ *   タグ   ：GA4 イベント「contact_form_submit」
+ * さらに GA4 の管理画面で、そのイベントを「キーイベント」に指定する。
+ */
+add_action('wp_footer', function () {
+  if (!tsumugu_gtm_enabled() || !defined('WPCF7_VERSION')) {
+    return;
+  }
+  ?>
+  <script>
+    document.addEventListener('wpcf7mailsent', function (e) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'contact_form_submit',
+        form_id: (e.detail && e.detail.contactFormId) ? String(e.detail.contactFormId) : '',
+        page_path: location.pathname
+      });
+    }, false);
+  </script>
+  <?php
+}, 30);
+
+/**
  * サイトマップの調整
  * このサイトはブログを使わないため、投稿・カテゴリ・タグ・投稿者のサイトマップを外す。
  * 代わりに、制作実績の一覧（/works/）を載せる（WordPress 標準では一覧が入らない）
