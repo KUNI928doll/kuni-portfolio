@@ -55,7 +55,7 @@ $continuity_maintenance = [
       <span class="c-sectionTitle__en">After</span>
       <span class="c-sectionTitle__curl" aria-hidden="true"></span>
     </h2>
-    <p class="p-topContinuity__lead js-reveal js-reveal--up">ほかで作られたサイトでも、引き取れます。<br>公開したあとの困りごとを、まとめてお任せいただいています。<br>いちばん長いおつきあいの1社で、いまどこまで引き取っているかを、そのまま載せます。</p>
+    <p class="p-topContinuity__lead js-reveal js-reveal--up">ほかで作られたサイトでも、引き受けられます。<br>公開したあとの困りごとを、まとめてお任せいただいています。<br>いちばん長いおつきあいの1社で、いまどこまで引き受けているかを、そのまま載せます。</p>
 
     <div class="p-topContinuity__case js-reveal">
       <p class="p-topContinuity__caseName">こっしー こども英会話様<span class="p-topContinuity__caseNote">（横浜市南区・こども英会話教室）</span></p>
