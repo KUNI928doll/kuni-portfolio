@@ -47,8 +47,8 @@
   <!-- Intro -->
   <section class="p-support__intro">
     <div class="l-container">
-      <p class="p-support__catch js-reveal js-reveal--up">ホームページのこと、<br>まとめて引き取ります。</p>
-      <p class="p-support__lead js-reveal" data-reveal-delay="120">直したいところが、そのままになっている。<br>作ってくれた人と連絡が取れない。<br>そろそろ新しくしたいけれど、何から始めればいいか分からない。<br>ホームページのことで止まっているなら、そこから引き取ります。</p>
+      <p class="p-support__catch js-reveal js-reveal--up">ホームページのこと、<br>まとめて引き受けます。</p>
+      <p class="p-support__lead js-reveal" data-reveal-delay="120">直したいところが、そのままになっている。<br>作ってくれた人と連絡が取れない。<br>そろそろ新しくしたいけれど、何から始めればいいか分からない。<br>ホームページのことで止まっているなら、そこから引き受けます。</p>
       <?php get_template_part('includes/parts/cta', null, [
         'label' => ['気になっているところを', '相談する'],
         'note'  => '「この文字だけ直したい」のひとことだけでも大丈夫です',

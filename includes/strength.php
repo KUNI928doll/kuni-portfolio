@@ -34,7 +34,7 @@
         </span>
         <div class="p-topStrength__head">
           <span class="p-topStrength__num js-reveal js-reveal--left" data-reveal-delay="390">3</span>
-          <h3 class="p-topStrength__title">進行の手間を、引き取ります</h3>
+          <h3 class="p-topStrength__title">進行の手間を、引き受けます</h3>
         </div>
         <p class="p-topStrength__text">オンライン秘書の経験を活かし、Slack・Chatworkなどで進み具合をこちらからご報告します。「今どこまで進んでいるか」が、いつでも分かる状態にします。</p>
       </li>
